@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## TPC architecture
+- Use TanStack file routes and reusable workspace components; preserve the reference navigation rail across public and admin pages.
+- Store catalog, bilingual content, requests and carts in Lovable Cloud; price and availability checks run server-side.
+- Staff permissions live in user_roles, separate from minimal profiles; privileged staff actions verify the active Super Admin on the server.

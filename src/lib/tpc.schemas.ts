@@ -1,0 +1,6 @@
+import {z} from 'zod';
+export const inquirySchema=z.object({name:z.string().trim().min(2).max(100),email:z.email().max(254),phone:z.string().trim().max(30),message:z.string().trim().min(10).max(3000),kind:z.enum(['contact','quote','service']),subject:z.string().max(200),language:z.enum(['en','ne']),trap:z.string().max(200)});
+export const cartSchema=z.object({id:z.uuid(),items:z.array(z.object({product_id:z.uuid(),quantity:z.number().int().min(1).max(100)})).max(50)});
+export const orderSchema=z.object({cart_id:z.uuid(),name:z.string().trim().min(2).max(100),email:z.email().max(254),phone:z.string().trim().min(7).max(30),address:z.string().trim().min(10).max(500)});
+export function canBuy(p:{published:boolean;price:number|null;stock:number},qty=1){return p.published && p.price!==null && p.price>0 && p.stock>=qty && Number.isInteger(qty) && qty>0;}
+export function permitted(role:string,permissions:string[],active:boolean,area:string){return active&&(role==='super_admin'||(area!=='staff'&&permissions.includes(area)));}
