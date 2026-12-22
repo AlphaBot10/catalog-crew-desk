@@ -1,0 +1,63 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+
+import { PageHeader, WorkspaceShell, siteNav } from "@/components/tpc/chrome";
+import { useLanguage } from "@/components/tpc/language";
+import { metadata, siteOptions } from "@/lib/tpc.queries";
+import { localized, type Category } from "@/lib/tpc.types";
+
+export const Route = createFileRoute("/categories")({
+  head: () => ({
+    meta: metadata(
+      "Product Categories",
+      "Servo stabilizers, UPS systems, variable frequency drives, inverters, batteries and solar products from T.P.C Power Solutions.",
+    ),
+  }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(siteOptions),
+  component: Categories,
+});
+
+function Categories() {
+  const { data } = useSuspenseQuery(siteOptions);
+  const { lang, t } = useLanguage();
+  const categories = (data.categories ?? []) as Category[];
+
+  return (
+    <WorkspaceShell nav={siteNav}>
+      <PageHeader kicker={t("navCategories")} title={t("navCategories")} />
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {categories.map((category) => (
+          <a
+            key={category.id}
+            href={`/find?category=${encodeURIComponent(category.slug)}`}
+            className="panel group flex flex-col overflow-hidden transition-colors duration-100 hover:bg-panel-low"
+          >
+            <div className="aspect-[16/9] w-full border-b border-hairline bg-panel-low">
+              {category.image_url ? (
+                <img
+                  src={category.image_url}
+                  alt={localized(lang, category.name, category.name_ne)}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              ) : null}
+            </div>
+            <div className="flex flex-1 flex-col gap-1 p-4">
+              <h2 className="font-display text-title-md text-ink">
+                {localized(lang, category.name, category.name_ne)}
+              </h2>
+              <p className="text-body-md text-ink-muted">
+                {localized(lang, category.description, category.description_ne)}
+              </p>
+              <span className="mt-3 inline-flex items-center gap-1 font-display text-label-md text-signal-ink">
+                {t("browseCategory")}
+                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </WorkspaceShell>
+  );
+}

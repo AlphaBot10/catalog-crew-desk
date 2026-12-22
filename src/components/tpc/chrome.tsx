@@ -1,0 +1,367 @@
+import { useState, type ReactNode } from "react";
+import { Link, linkOptions, useNavigate, useRouterState } from "@tanstack/react-router";
+import { toast } from "sonner";
+
+import { useLanguage } from "@/components/tpc/language";
+import { useCart } from "@/components/tpc/cart-provider";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
+import type { Key } from "@/lib/tpc.i18n";
+
+export type NavItem = ReturnType<typeof linkOptions> & {
+  icon: string;
+  label: Key;
+  badge?: "cart";
+};
+
+export const siteNav: NavItem[] = [
+  { ...linkOptions({ to: "/" }), icon: "dashboard", label: "navOverview" },
+  { ...linkOptions({ to: "/find" }), icon: "manage_search", label: "navFind" },
+  { ...linkOptions({ to: "/categories" }), icon: "category", label: "navCategories" },
+  { ...linkOptions({ to: "/compare" }), icon: "compare_arrows", label: "navCompare" },
+  { ...linkOptions({ to: "/services" }), icon: "engineering", label: "navServices" },
+  { ...linkOptions({ to: "/about" }), icon: "menu_book", label: "navAbout" },
+  { ...linkOptions({ to: "/contact" }), icon: "call", label: "navContact" },
+  { ...linkOptions({ to: "/cart" }), icon: "shopping_cart", label: "navCart", badge: "cart" },
+];
+
+export const adminNav: NavItem[] = [
+  { ...linkOptions({ to: "/admin" }), icon: "dashboard", label: "adminDashboard" },
+  { ...linkOptions({ to: "/admin/catalog" }), icon: "inventory_2", label: "adminCatalog" },
+  { ...linkOptions({ to: "/admin/categories" }), icon: "category", label: "adminCategories" },
+  { ...linkOptions({ to: "/admin/services" }), icon: "engineering", label: "adminServices" },
+  { ...linkOptions({ to: "/admin/content" }), icon: "article", label: "adminContent" },
+  { ...linkOptions({ to: "/admin/orders" }), icon: "receipt_long", label: "adminOrders" },
+  { ...linkOptions({ to: "/admin/inquiries" }), icon: "assignment", label: "adminInquiries" },
+  { ...linkOptions({ to: "/admin/staff" }), icon: "groups", label: "adminStaff" },
+  { ...linkOptions({ to: "/admin/account" }), icon: "lock", label: "adminAccount" },
+];
+
+function Icon({ name, className }: { name: string; className?: string }) {
+  return (
+    <span aria-hidden className={cn("material-symbols-outlined", className)}>
+      {name}
+    </span>
+  );
+}
+
+export function LanguageSwitcher({ tone = "light" }: { tone?: "light" | "dark" }) {
+  const { lang, setLang, t } = useLanguage();
+  const base =
+    tone === "dark"
+      ? "px-2.5 py-1 rounded font-display text-label-sm transition-colors duration-100"
+      : "px-2.5 py-1.5 font-display text-label-sm transition-colors duration-100";
+  return (
+    <div
+      role="group"
+      aria-label={t("language")}
+      className={cn(
+        "flex items-center gap-1",
+        tone === "dark" ? "bg-navy-hover rounded p-1" : "border border-hairline rounded overflow-hidden",
+      )}
+    >
+      {(["en", "ne"] as const).map((code) => {
+        const active = lang === code;
+        return (
+          <button
+            key={code}
+            type="button"
+            onClick={() => setLang(code)}
+            aria-pressed={active}
+            className={cn(
+              base,
+              active
+                ? tone === "dark"
+                  ? "bg-panel text-navy"
+                  : "bg-navy text-on-navy"
+                : tone === "dark"
+                  ? "text-on-navy hover:bg-navy"
+                  : "bg-panel text-ink hover:bg-panel-low",
+            )}
+          >
+            {code === "en" ? "EN" : "नेपाली"}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function RailBody({
+  nav,
+  onNavigate,
+}: {
+  nav: NavItem[];
+  onNavigate?: () => void;
+}) {
+  const { t } = useLanguage();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { count } = useCart();
+
+  return (
+    <div className="flex h-full flex-col justify-between">
+      <div>
+        <div className="border-b border-navy-hover px-5 py-5">
+          <Link to="/" onClick={onNavigate} className="flex items-center gap-3">
+            <span className="grid h-10 w-10 place-items-center rounded bg-panel font-display text-[15px] font-bold tracking-tight text-navy">
+              TPC
+            </span>
+            <span className="flex flex-col">
+              <span className="font-display text-title-md text-on-navy">{t("brand")}</span>
+              <span className="font-display text-label-sm text-navy-subtle">{t("brandTag")}</span>
+            </span>
+          </Link>
+        </div>
+
+        <nav className="flex flex-col gap-1 p-3" aria-label="Primary">
+          {nav.map((item) => {
+            const active =
+              item.to === "/"
+                ? pathname === "/"
+                : pathname === item.to || pathname.startsWith(`${item.to}/`);
+            return (
+              <Link
+                key={item.to}
+                {...item}
+                onClick={onNavigate}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "flex items-center gap-3 rounded px-3 py-2.5 font-display text-label-lg transition-colors duration-100",
+                  active
+                    ? "border-l-2 border-signal bg-navy-hover text-on-navy"
+                    : "text-navy-subtle hover:bg-navy-hover hover:text-on-navy",
+                )}
+              >
+                <Icon name={item.icon} className="text-[20px]" />
+                <span className="flex-1">{t(item.label)}</span>
+                {item.badge === "cart" && count > 0 ? (
+                  <span className="rounded bg-signal px-1.5 py-0.5 font-display text-label-sm text-on-red tabular-nums">
+                    {count}
+                  </span>
+                ) : null}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+
+      <div className="flex flex-col gap-3 border-t border-navy-hover p-4">
+        <div className="flex items-center justify-between gap-2 rounded bg-navy-hover p-1.5">
+          <span className="pl-2 font-display text-label-sm text-navy-subtle">{t("language")}</span>
+          <LanguageSwitcher tone="dark" />
+        </div>
+        <Link
+          to="/quote"
+          onClick={onNavigate}
+          className="flex items-center justify-center gap-2 rounded bg-signal px-3 py-2.5 font-display text-label-lg text-on-red transition-colors duration-100 hover:bg-signal-hover"
+        >
+          <Icon name="request_quote" className="text-[20px]" />
+          {t("navQuote")}
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function SearchBox() {
+  const { t } = useLanguage();
+  const navigate = useNavigate();
+  const [value, setValue] = useState("");
+
+  return (
+    <form
+      role="search"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void navigate({ to: "/find", search: { q: value.trim() || undefined } });
+      }}
+      className="flex w-full max-w-xl items-center rounded border border-hairline bg-panel-low transition-colors duration-100 focus-within:border-navy focus-within:bg-panel"
+    >
+      <Icon name="search" className="pl-3 text-[20px] text-ink-muted" />
+      <input
+        type="search"
+        aria-label={t("search")}
+        placeholder={t("searchPlaceholder")}
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+        className="w-full border-0 bg-transparent px-3 py-2 font-body text-body-md text-ink placeholder:text-ink-muted focus:outline-none"
+      />
+    </form>
+  );
+}
+
+export function WorkspaceShell({
+  nav,
+  children,
+  admin = false,
+}: {
+  nav: NavItem[];
+  children: ReactNode;
+  admin?: boolean;
+}) {
+  const { t } = useLanguage();
+  const { count } = useCart();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  return (
+    <div className="flex min-h-screen flex-col bg-ground lg:flex-row">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-navy-hover bg-navy text-on-navy lg:flex">
+        <RailBody nav={nav} />
+      </aside>
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-hairline bg-panel px-4 py-3 lg:px-6">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
+            <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
+              <SheetTrigger
+                aria-label="Open navigation menu"
+                className="inline-flex items-center justify-center rounded border border-hairline p-2 text-navy hover:bg-panel-low lg:hidden"
+              >
+                <Icon name="menu" className="text-[22px]" />
+              </SheetTrigger>
+              <SheetContent side="left" className="w-72 border-r border-navy-hover bg-navy p-0 text-on-navy">
+                <SheetTitle className="sr-only">{t("brand")}</SheetTitle>
+                <RailBody nav={nav} onNavigate={() => setDrawerOpen(false)} />
+              </SheetContent>
+            </Sheet>
+            <SearchBox />
+          </div>
+
+          <div className="flex shrink-0 items-center gap-3">
+            <div className="hidden sm:block">
+              <LanguageSwitcher />
+            </div>
+            {admin ? (
+              <Link
+                to="/"
+                className="hidden items-center gap-1.5 rounded border border-hairline bg-panel px-3 py-2 font-display text-label-md text-navy transition-colors duration-100 hover:bg-panel-low md:inline-flex"
+              >
+                <Icon name="open_in_new" className="text-[18px]" />
+                {t("backToSite")}
+              </Link>
+            ) : (
+              <>
+                <Link
+                  to="/contact"
+                  className="hidden items-center gap-1.5 rounded border border-hairline bg-panel px-3 py-2 font-display text-label-md text-navy transition-colors duration-100 hover:bg-panel-low md:inline-flex"
+                >
+                  <Icon name="headset_mic" className="text-[18px]" />
+                  {t("navSupport")}
+                </Link>
+                <Link
+                  to="/quote"
+                  className="inline-flex items-center gap-1.5 rounded bg-signal px-4 py-2 font-display text-label-md text-on-red transition-colors duration-100 hover:bg-signal-hover"
+                >
+                  <Icon name="request_quote" className="text-[18px]" />
+                  <span className="hidden sm:inline">{t("navQuote")}</span>
+                </Link>
+              </>
+            )}
+            {admin ? null : (
+              <Link
+                to="/cart"
+                aria-label={t("navCart")}
+                className="relative inline-flex items-center justify-center rounded border border-hairline p-2 text-navy hover:bg-panel-low"
+              >
+                <Icon name="shopping_cart" className="text-[20px]" />
+                {count > 0 ? (
+                  <span className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded bg-signal px-1 font-display text-[10px] text-on-red tabular-nums">
+                    {count}
+                  </span>
+                ) : null}
+              </Link>
+            )}
+          </div>
+        </header>
+
+        <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-6 p-4 lg:p-6">
+          {children}
+        </main>
+
+        <footer className="border-t border-hairline bg-panel px-4 py-5 lg:px-6">
+          <div className="mx-auto flex max-w-[1440px] flex-col gap-2 text-body-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+            <span className="font-display text-label-md text-navy">
+              {t("brand")} — {t("brandNote")}
+            </span>
+            <a
+              href="https://tpcpowersolutions.com/"
+              className="underline-offset-4 hover:underline"
+              target="_blank"
+              rel="noreferrer"
+            >
+              tpcpowersolutions.com
+            </a>
+          </div>
+        </footer>
+      </div>
+    </div>
+  );
+}
+
+export function Panel({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return <div className={cn("panel p-5 lg:p-6", className)}>{children}</div>;
+}
+
+export function PageHeader({
+  kicker,
+  title,
+  body,
+  action,
+}: {
+  kicker?: string;
+  title: string;
+  body?: string;
+  action?: ReactNode;
+}) {
+  return (
+    <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+      <div>
+        {kicker ? (
+          <p className="font-display text-label-md text-signal-ink">{kicker}</p>
+        ) : null}
+        <h1 className="mt-1 font-display text-[28px] leading-9 font-bold tracking-tight text-ink">
+          {title}
+        </h1>
+        {body ? <p className="mt-2 max-w-2xl text-body-md text-ink-soft">{body}</p> : null}
+      </div>
+      {action}
+    </div>
+  );
+}
+
+export function EmptyState({ message }: { message: string }) {
+  return (
+    <div className="flex flex-col items-center gap-2 rounded border border-dashed border-hairline bg-panel-low px-6 py-12 text-center">
+      <Icon name="search_off" className="text-[28px] text-ink-muted" />
+      <p className="text-body-md text-ink-muted">{message}</p>
+    </div>
+  );
+}
+
+export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
+  return (
+    <div className="flex flex-col items-center gap-3 rounded border border-signal-subtle bg-signal-subtle px-6 py-10 text-center">
+      <Icon name="error" className="text-[28px] text-signal-ink" />
+      <p className="text-body-md text-signal-ink">{message}</p>
+      {onRetry ? (
+        <button
+          type="button"
+          onClick={onRetry}
+          className="rounded border border-hairline bg-panel px-4 py-2 font-display text-label-md text-navy hover:bg-panel-low"
+        >
+          Retry
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
+export function notify(text: string) {
+  toast(text);
+}
