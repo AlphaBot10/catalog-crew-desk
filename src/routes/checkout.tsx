@@ -44,10 +44,10 @@ function Checkout() {
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     const next: Record<string, string> = {};
-    if (values.name.trim().length < 2) next.name = t("required");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) next.email = t("invalidEmail");
-    if (values.phone.trim().length < 7) next.phone = t("required");
-    if (values.address.trim().length < 10) next.address = t("required");
+    if (values.name.trim().length < 2) next['name'] = t("required");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) next['email'] = t("invalidEmail");
+    if (values.phone.trim().length < 7) next['phone'] = t("required");
+    if (values.address.trim().length < 10) next['address'] = t("required");
     setErrors(next);
     if (Object.keys(next).length || !lines.length) return;
 
@@ -127,8 +127,8 @@ function Checkout() {
                   onChange={set("name")}
                   autoComplete="name"
                 />
-                {errors.name ? (
-                  <span className="text-body-sm text-signal-ink">{errors.name}</span>
+                {errors['name'] ? (
+                  <span className="text-body-sm text-signal-ink">{errors['name']}</span>
                 ) : null}
               </label>
               <label className="flex flex-col gap-1.5">
@@ -140,8 +140,8 @@ function Checkout() {
                   onChange={set("email")}
                   autoComplete="email"
                 />
-                {errors.email ? (
-                  <span className="text-body-sm text-signal-ink">{errors.email}</span>
+                {errors['email'] ? (
+                  <span className="text-body-sm text-signal-ink">{errors['email']}</span>
                 ) : null}
               </label>
               <label className="flex flex-col gap-1.5">
@@ -152,8 +152,8 @@ function Checkout() {
                   onChange={set("phone")}
                   autoComplete="tel"
                 />
-                {errors.phone ? (
-                  <span className="text-body-sm text-signal-ink">{errors.phone}</span>
+                {errors['phone'] ? (
+                  <span className="text-body-sm text-signal-ink">{errors['phone']}</span>
                 ) : null}
               </label>
             </div>
@@ -166,8 +166,8 @@ function Checkout() {
                 onChange={set("address")}
                 autoComplete="street-address"
               />
-              {errors.address ? (
-                <span className="text-body-sm text-signal-ink">{errors.address}</span>
+              {errors['address'] ? (
+                <span className="text-body-sm text-signal-ink">{errors['address']}</span>
               ) : null}
             </label>
 

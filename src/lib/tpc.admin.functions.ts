@@ -81,7 +81,7 @@ export const getStaffContext = createServerFn({ method: "GET" }).handler(async (
 export const listProducts = createServerFn({ method: "GET" }).handler(async () => {
   const { requirePermission } = await import("./tpc.server");
   const { client } = await requirePermission("catalog");
-  const { data, error } = await client.from("products").select("*").order("name");
+  const { data, error } = await client.from("products").select("*").order("name").order("id").limit(100);
   if (error) throw new Error("Equipment could not be loaded.");
   return data ?? [];
 });
@@ -121,7 +121,7 @@ export const listCategories = createServerFn({ method: "GET" }).handler(async ()
     .from("categories")
     .select("*")
     .order("sort_order")
-    .order("id");
+    .order("id").limit(100);
   if (error) throw new Error("Categories could not be loaded.");
   return data ?? [];
 });
@@ -156,7 +156,7 @@ export const listServices = createServerFn({ method: "GET" }).handler(async () =
     .from("services")
     .select("*")
     .order("sort_order")
-    .order("id");
+    .order("id").limit(100);
   if (error) throw new Error("Services could not be loaded.");
   return data ?? [];
 });
@@ -187,7 +187,7 @@ export const deleteService = createServerFn({ method: "POST" })
 export const listContent = createServerFn({ method: "GET" }).handler(async () => {
   const { requirePermission } = await import("./tpc.server");
   const { client } = await requirePermission("content");
-  const { data, error } = await client.from("site_content").select("*").order("slug");
+  const { data, error } = await client.from("site_content").select("*").order("slug").order("id").limit(100);
   if (error) throw new Error("Website content could not be loaded.");
   return data ?? [];
 });
@@ -208,7 +208,7 @@ export const saveContent = createServerFn({ method: "POST" })
 export const listOrders = createServerFn({ method: "GET" }).handler(async () => {
   const { requirePermission } = await import("./tpc.server");
   const { client } = await requirePermission("orders");
-  const { data, error } = await client.from("orders").select("*").order("created_at", { ascending: false });
+  const { data, error } = await client.from("orders").select("*").order("created_at", { ascending: false }).order("id").limit(100);
   if (error) throw new Error("Orders could not be loaded.");
   return data ?? [];
 });
@@ -229,7 +229,7 @@ export const listInquiries = createServerFn({ method: "GET" }).handler(async () 
   const { data, error } = await client
     .from("contact_submissions")
     .select("*")
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false }).order("id").limit(100);
   if (error) throw new Error("Inquiries could not be loaded.");
   return data ?? [];
 });
@@ -274,7 +274,7 @@ export const listStaff = createServerFn({ method: "GET" }).handler(async () => {
 
 export const dashboardCounts = createServerFn({ method: "GET" }).handler(async () => {
   const { requirePermission } = await import("./tpc.server");
-  const { client } = await requirePermission("orders");
+  const { client } = await requirePermission("account");
   const [products, orders, inquiries] = await Promise.all([
     client.from("products").select("id", { count: "exact", head: true }),
     client.from("orders").select("id", { count: "exact", head: true }),

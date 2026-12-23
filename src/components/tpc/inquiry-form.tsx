@@ -34,9 +34,9 @@ export function InquiryForm({
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     const next: Record<string, string> = {};
-    if (values.name.trim().length < 2) next.name = t("required");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) next.email = t("invalidEmail");
-    if (values.message.trim().length < 10) next.message = t("tooShort");
+    if (values.name.trim().length < 2) next['name'] = t("required");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) next['email'] = t("invalidEmail");
+    if (values.message.trim().length < 10) next['message'] = t("tooShort");
     setErrors(next);
     if (Object.keys(next).length) return;
 
@@ -89,7 +89,7 @@ export function InquiryForm({
         <label className="flex flex-col gap-1.5">
           <span className="font-display text-label-md text-ink">{t("fName")}</span>
           <input className={field} value={values.name} onChange={set("name")} autoComplete="name" />
-          {errors.name ? <span className="text-body-sm text-signal-ink">{errors.name}</span> : null}
+          {errors['name'] ? <span className="text-body-sm text-signal-ink">{errors['name']}</span> : null}
         </label>
         <label className="flex flex-col gap-1.5">
           <span className="font-display text-label-md text-ink">{t("fEmail")}</span>
@@ -100,7 +100,7 @@ export function InquiryForm({
             onChange={set("email")}
             autoComplete="email"
           />
-          {errors.email ? <span className="text-body-sm text-signal-ink">{errors.email}</span> : null}
+          {errors['email'] ? <span className="text-body-sm text-signal-ink">{errors['email']}</span> : null}
         </label>
         <label className="flex flex-col gap-1.5">
           <span className="font-display text-label-md text-ink">{t("fPhone")}</span>
@@ -119,8 +119,8 @@ export function InquiryForm({
           value={values.message}
           onChange={set("message")}
         />
-        {errors.message ? (
-          <span className="text-body-sm text-signal-ink">{errors.message}</span>
+        {errors['message'] ? (
+          <span className="text-body-sm text-signal-ink">{errors['message']}</span>
         ) : null}
       </label>
 

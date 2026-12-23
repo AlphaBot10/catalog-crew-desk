@@ -48,6 +48,17 @@
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
 
+  --color-on-navy: var(--panel);
+  --color-on-red: var(--panel);
+  --text-label-sm: 0.75rem;
+  --text-label-md: 0.8125rem;
+  --text-label-lg: 0.875rem;
+  --text-body-sm: 0.8125rem;
+  --text-body-md: 0.875rem;
+  --text-body-lg: 1rem;
+  --text-title-md: 1rem;
+  --text-headline-md: 1.5rem;
+  --text-headline-lg: 1.75rem;
   --color-navy: var(--navy);
   --color-navy-hover: var(--navy-hover);
   --color-navy-subtle: var(--navy-subtle);
@@ -220,3 +231,6 @@
 @utility hairline-t {
   border-top: 1px solid var(--color-hairline);
 }
+@utility tpc-primary { border-radius: var(--radius); background:var(--red); color:var(--panel); padding:0.625rem 1rem; font-family:var(--font-display); font-size:0.875rem; &:hover {background:var(--red-hover);} &:disabled {opacity:0.5;} }
+@utility tpc-secondary { border-radius: var(--radius); border:1px solid var(--hairline); background:var(--panel); color:var(--navy); padding:0.5rem 0.75rem; font-size:0.8125rem; &:hover {background:var(--panel-low);} }
+@utility tpc-input { width:100%; border:1px solid var(--hairline); border-radius: var(--radius); padding:0.5rem 0.75rem; background:var(--panel); color:var(--ink); font-size:0.875rem; &:focus {outline:2px solid var(--navy); outline-offset:2px;} }

@@ -58,7 +58,7 @@ function Auth() {
             />
           </label>
           <label className="flex flex-col gap-1.5">
-            <span className="font-display text-label-md text-ink">{t("newPassword")}</span>
+            <span className="font-display text-label-md text-ink">{t("password")}</span>
             <input
               type="password"
               autoComplete="current-password"

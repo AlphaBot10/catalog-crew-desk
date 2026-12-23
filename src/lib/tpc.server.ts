@@ -10,6 +10,6 @@ export async function requirePermission(area:string) {
  const client=db(false,token);const {data:{user},error}=await client.auth.getUser(token);if(error||!user)throw new Error('Please sign in.');
  const {data:roles}=await client.from('user_roles').select('role,permissions').eq('user_id',user.id).single();
  const {data:profile}=await client.from('profiles').select('active').eq('id',user.id).single();
- if(!profile?.active || !roles || (roles.role!=='super_admin' && (area==='staff'||!roles.permissions.includes(area))))throw new Error('You do not have permission.');
+ if(!profile?.active || !roles || (roles.role!=='super_admin' && (area!=='account'&&(area==='staff'||!roles.permissions.includes(area)))))throw new Error('You do not have permission.');
  return {user,client};
 }

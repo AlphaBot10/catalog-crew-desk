@@ -10,7 +10,7 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/products/$slug")({
   head: ({ loaderData }) => {
-    const product = loaderData as Product | null;
+    const product = loaderData as unknown as Product | null;
     const name = product ? product.name : "Equipment";
     return {
       meta: metadata(
@@ -58,6 +58,7 @@ function ProductDetail() {
           <div className="aspect-[4/3] w-full bg-panel-low">
             {product.image_url ? (
               <img
+                fetchPriority="high" width={800} height={600}
                 src={product.image_url}
                 alt={localized(lang, product.name, product.name_ne)}
                 className="h-full w-full object-cover"
@@ -101,7 +102,7 @@ function ProductDetail() {
                 type="button"
                 onClick={() => {
                   toggleCompare(product.id);
-                  toast(inCompare ? "Removed from comparison" : "Added to comparison");
+                  toast(t("compareSelected"));
                 }}
                 className="rounded border border-hairline bg-panel px-4 py-2.5 font-display text-label-lg text-navy transition-colors duration-100 hover:bg-panel-low"
               >

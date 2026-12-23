@@ -1,6 +1,14 @@
 export type Lang = "en" | "ne";
 
 export const dict = {
+  previous:{en:"Previous",ne:"अघिल्लो"},
+  next:{en:"Next",ne:"अर्को"},
+  sampleNotice:{en:"Sample catalog — names, prices, stock and specifications are for demonstration only. Confirm all details with TPC before ordering.",ne:"नमुना सूची — नाम, मूल्य, स्टक र विवरण प्रदर्शनका लागि मात्र हुन्। अर्डरअघि TPC सँग पुष्टि गर्नुहोस्।"},
+  password:{en:"Password",ne:"पासवर्ड"},
+  currentPassword:{en:"Current password",ne:"हालको पासवर्ड"},
+  resetLink:{en:"Send password reset link",ne:"पासवर्ड रिसेट लिङ्क पठाउनुहोस्"},
+  checkEmail:{en:"Check your email for your password reset link.",ne:"पासवर्ड रिसेट लिङ्कका लागि आफ्नो इमेल हेर्नुहोस्।"},
+  orderNote:{en:"This is an order request, not an online payment. Availability and final pricing require confirmation by TPC.",ne:"यो अर्डर अनुरोध हो, अनलाइन भुक्तानी होइन। उपलब्धता र अन्तिम मूल्य TPC ले पुष्टि गर्नुपर्छ।"},
   brand: { en: "T.P.C Power Solutions", ne: "टी.पी.सी पावर सोलुसन्स" },
   brandTag: { en: "Power Hub", ne: "पावर हब" },
   brandNote: {
@@ -107,8 +115,8 @@ export const dict = {
     ne: "पावर ब्याकअप र विद्युतीय उपकरण, स्पष्ट सूचीसहित।",
   },
   homeBody: {
-    en: "Search capacities, compare specifications, add equipment to a cart or request a quotation. Every price and stock figure shown here comes from the TPC catalog.",
-    ne: "क्षमता खोज्नुहोस्, विवरण तुलना गर्नुहोस्, उपकरण कार्टमा थप्नुहोस् वा कोटेशन माग्नुहोस्। यहाँ देखाइएका सबै मूल्य र स्टक तथ्याङ्क TPC सूचीका हुन्।",
+    en: "Search capacities, compare specifications, add equipment to a cart or request a quotation. The catalog currently contains clearly labeled demonstration products.",
+    ne: "क्षमता खोज्नुहोस्, विवरण तुलना गर्नुहोस्, उपकरण कार्टमा थप्नुहोस् वा कोटेशन माग्नुहोस्। अहिले सूचीमा स्पष्ट रूपमा चिन्ह लगाइएका नमुना उपकरणहरू छन्।",
   },
   homeCategories: { en: "Equipment categories", ne: "उपकरण श्रेणीहरू" },
   homeServices: { en: "Technical services", ne: "प्राविधिक सेवाहरू" },

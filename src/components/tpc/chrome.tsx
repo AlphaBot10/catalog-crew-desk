@@ -8,33 +8,33 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { cn } from "@/lib/utils";
 import type { Key } from "@/lib/tpc.i18n";
 
-export type NavItem = ReturnType<typeof linkOptions> & {
+export type NavItem = (typeof siteNav)[number] & {
   icon: string;
   label: Key;
   badge?: "cart";
 };
 
-export const siteNav: NavItem[] = [
-  { ...linkOptions({ to: "/" }), icon: "dashboard", label: "navOverview" },
-  { ...linkOptions({ to: "/find" }), icon: "manage_search", label: "navFind" },
-  { ...linkOptions({ to: "/categories" }), icon: "category", label: "navCategories" },
-  { ...linkOptions({ to: "/compare" }), icon: "compare_arrows", label: "navCompare" },
-  { ...linkOptions({ to: "/services" }), icon: "engineering", label: "navServices" },
-  { ...linkOptions({ to: "/about" }), icon: "menu_book", label: "navAbout" },
-  { ...linkOptions({ to: "/contact" }), icon: "call", label: "navContact" },
-  { ...linkOptions({ to: "/cart" }), icon: "shopping_cart", label: "navCart", badge: "cart" },
+export const siteNav = [
+  { ...linkOptions({ to: "/" }), icon: "dashboard", label: "navOverview" as const },
+  { ...linkOptions({ to: "/find" }), icon: "manage_search", label: "navFind" as const },
+  { ...linkOptions({ to: "/categories" }), icon: "category", label: "navCategories" as const },
+  { ...linkOptions({ to: "/compare" }), icon: "compare_arrows", label: "navCompare" as const },
+  { ...linkOptions({ to: "/services" }), icon: "engineering", label: "navServices" as const },
+  { ...linkOptions({ to: "/about" }), icon: "menu_book", label: "navAbout" as const },
+  { ...linkOptions({ to: "/contact" }), icon: "call", label: "navContact" as const },
+  { ...linkOptions({ to: "/cart" }), icon: "shopping_cart", label: "navCart" as const, badge: "cart" as const },
 ];
 
-export const adminNav: NavItem[] = [
-  { ...linkOptions({ to: "/admin" }), icon: "dashboard", label: "adminDashboard" },
-  { ...linkOptions({ to: "/admin/catalog" }), icon: "inventory_2", label: "adminCatalog" },
-  { ...linkOptions({ to: "/admin/categories" }), icon: "category", label: "adminCategories" },
-  { ...linkOptions({ to: "/admin/services" }), icon: "engineering", label: "adminServices" },
-  { ...linkOptions({ to: "/admin/content" }), icon: "article", label: "adminContent" },
-  { ...linkOptions({ to: "/admin/orders" }), icon: "receipt_long", label: "adminOrders" },
-  { ...linkOptions({ to: "/admin/inquiries" }), icon: "assignment", label: "adminInquiries" },
-  { ...linkOptions({ to: "/admin/staff" }), icon: "groups", label: "adminStaff" },
-  { ...linkOptions({ to: "/admin/account" }), icon: "lock", label: "adminAccount" },
+export const adminNav = [
+  { ...linkOptions({ to: "/admin" }), icon: "dashboard", label: "adminDashboard" as const },
+  { ...linkOptions({ to: "/admin/catalog" }), icon: "inventory_2", label: "adminCatalog" as const },
+  { ...linkOptions({ to: "/admin/categories" }), icon: "category", label: "adminCategories" as const },
+  { ...linkOptions({ to: "/admin/services" }), icon: "engineering", label: "adminServices" as const },
+  { ...linkOptions({ to: "/admin/content" }), icon: "article", label: "adminContent" as const },
+  { ...linkOptions({ to: "/admin/orders" }), icon: "receipt_long", label: "adminOrders" as const },
+  { ...linkOptions({ to: "/admin/inquiries" }), icon: "assignment", label: "adminInquiries" as const },
+  { ...linkOptions({ to: "/admin/staff" }), icon: "groups", label: "adminStaff" as const },
+  { ...linkOptions({ to: "/admin/account" }), icon: "lock", label: "adminAccount" as const },
 ];
 
 function Icon({ name, className }: { name: string; className?: string }) {
@@ -91,7 +91,7 @@ function RailBody({
   nav,
   onNavigate,
 }: {
-  nav: NavItem[];
+  nav: ReadonlyArray<{to: (typeof siteNav)[number]["to"] | (typeof adminNav)[number]["to"]; icon: string; label: Key; badge?: "cart"}>;
   onNavigate?: () => void;
 }) {
   const { t } = useLanguage();
@@ -173,7 +173,7 @@ function SearchBox() {
       role="search"
       onSubmit={(event) => {
         event.preventDefault();
-        void navigate({ to: "/find", search: { q: value.trim() || undefined } });
+        void navigate({ to: "/find", search: value.trim() ? { q: value.trim() } : {} });
       }}
       className="flex w-full max-w-xl items-center rounded border border-hairline bg-panel-low transition-colors duration-100 focus-within:border-navy focus-within:bg-panel"
     >
@@ -195,7 +195,7 @@ export function WorkspaceShell({
   children,
   admin = false,
 }: {
-  nav: NavItem[];
+  nav: ReadonlyArray<{to: (typeof siteNav)[number]["to"] | (typeof adminNav)[number]["to"]; icon: string; label: Key; badge?: "cart"}>;
   children: ReactNode;
   admin?: boolean;
 }) {
@@ -275,6 +275,7 @@ export function WorkspaceShell({
         </header>
 
         <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-6 p-4 lg:p-6">
+          {!admin && <div className="rounded border border-hairline bg-warn-subtle px-4 py-3 text-body-sm text-warn-ink">{t("sampleNotice")}</div>}
           {children}
         </main>
 
@@ -283,6 +284,7 @@ export function WorkspaceShell({
             <span className="font-display text-label-md text-navy">
               {t("brand")} — {t("brandNote")}
             </span>
+            <Link to="/admin" className="font-display text-label-md text-navy">{t("navAdmin")}</Link>
             <a
               href="https://tpcpowersolutions.com/"
               className="underline-offset-4 hover:underline"
