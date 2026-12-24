@@ -78,10 +78,10 @@ export const getStaffContext = createServerFn({ method: "GET" }).handler(async (
   };
 });
 
-export const listProducts = createServerFn({ method: "GET" }).handler(async () => {
+export const listProducts = createServerFn({ method: "GET" }).inputValidator((d)=>z.object({page:z.number().int().min(1).max(10000).default(1),q:z.string().max(100).default("")}).parse(d)).handler(async ({data:filter}) => {
   const { requirePermission } = await import("./tpc.server");
   const { client } = await requirePermission("catalog");
-  const { data, error } = await client.from("products").select("*").order("name").order("id").limit(100);
+  const { data, error } = await client.from("products").select("*").ilike("name",`%${filter.q.replace(/[%_]/g,"")}%`).order("name").order("id").range((filter.page-1)*25,filter.page*25);
   if (error) throw new Error("Equipment could not be loaded.");
   return data ?? [];
 });
@@ -114,14 +114,14 @@ export const deleteProduct = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-export const listCategories = createServerFn({ method: "GET" }).handler(async () => {
+export const listCategories = createServerFn({ method: "GET" }).inputValidator((d)=>z.object({page:z.number().int().min(1).max(10000).default(1),q:z.string().max(100).default("")}).parse(d)).handler(async ({data:filter}) => {
   const { requirePermission } = await import("./tpc.server");
   const { client } = await requirePermission("catalog");
   const { data, error } = await client
     .from("categories")
-    .select("*")
+    .select("*").ilike("name",`%${filter.q.replace(/[%_]/g,"")}%`)
     .order("sort_order")
-    .order("id").limit(100);
+    .order("id").range((filter.page-1)*25,filter.page*25);
   if (error) throw new Error("Categories could not be loaded.");
   return data ?? [];
 });
@@ -149,14 +149,14 @@ export const deleteCategory = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-export const listServices = createServerFn({ method: "GET" }).handler(async () => {
+export const listServices = createServerFn({ method: "GET" }).inputValidator((d)=>z.object({page:z.number().int().min(1).max(10000).default(1),q:z.string().max(100).default("")}).parse(d)).handler(async ({data:filter}) => {
   const { requirePermission } = await import("./tpc.server");
   const { client } = await requirePermission("content");
   const { data, error } = await client
     .from("services")
-    .select("*")
+    .select("*").ilike("name",`%${filter.q.replace(/[%_]/g,"")}%`)
     .order("sort_order")
-    .order("id").limit(100);
+    .order("id").range((filter.page-1)*25,filter.page*25);
   if (error) throw new Error("Services could not be loaded.");
   return data ?? [];
 });
@@ -184,10 +184,10 @@ export const deleteService = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-export const listContent = createServerFn({ method: "GET" }).handler(async () => {
+export const listContent = createServerFn({ method: "GET" }).inputValidator((d)=>z.object({page:z.number().int().min(1).max(10000).default(1),q:z.string().max(100).default("")}).parse(d)).handler(async ({data:filter}) => {
   const { requirePermission } = await import("./tpc.server");
   const { client } = await requirePermission("content");
-  const { data, error } = await client.from("site_content").select("*").order("slug").order("id").limit(100);
+  const { data, error } = await client.from("site_content").select("*").ilike("title",`%${filter.q.replace(/[%_]/g,"")}%`).order("slug").order("id").range((filter.page-1)*25,filter.page*25);
   if (error) throw new Error("Website content could not be loaded.");
   return data ?? [];
 });
@@ -205,10 +205,10 @@ export const saveContent = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-export const listOrders = createServerFn({ method: "GET" }).handler(async () => {
+export const listOrders = createServerFn({ method: "GET" }).inputValidator((d)=>z.object({page:z.number().int().min(1).max(10000).default(1),q:z.string().max(100).default("")}).parse(d)).handler(async ({data:filter}) => {
   const { requirePermission } = await import("./tpc.server");
   const { client } = await requirePermission("orders");
-  const { data, error } = await client.from("orders").select("*").order("created_at", { ascending: false }).order("id").limit(100);
+  const { data, error } = await client.from("orders").select("*").order("created_at", { ascending: false }).order("id").range((filter.page-1)*25,filter.page*25);
   if (error) throw new Error("Orders could not be loaded.");
   return data ?? [];
 });
@@ -223,13 +223,13 @@ export const updateOrderStatus = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-export const listInquiries = createServerFn({ method: "GET" }).handler(async () => {
+export const listInquiries = createServerFn({ method: "GET" }).inputValidator((d)=>z.object({page:z.number().int().min(1).max(10000).default(1),q:z.string().max(100).default("")}).parse(d)).handler(async ({data:filter}) => {
   const { requirePermission } = await import("./tpc.server");
   const { client } = await requirePermission("inquiries");
   const { data, error } = await client
     .from("contact_submissions")
     .select("*")
-    .order("created_at", { ascending: false }).order("id").limit(100);
+    .order("created_at", { ascending: false }).order("id").range((filter.page-1)*25,filter.page*25);
   if (error) throw new Error("Inquiries could not be loaded.");
   return data ?? [];
 });

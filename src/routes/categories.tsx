@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import {LoadFailure,MissingPage} from "@/components/tpc/chrome";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { PageHeader, WorkspaceShell, siteNav } from "@/components/tpc/chrome";
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/categories")({
       "Servo stabilizers, UPS systems, variable frequency drives, inverters, batteries and solar products from T.P.C Power Solutions.",
     ),
   }),
+  errorComponent:LoadFailure,notFoundComponent:MissingPage,
   loader: ({ context }) => context.queryClient.ensureQueryData(siteOptions),
   component: Categories,
 });
@@ -28,9 +30,9 @@ function Categories() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {categories.map((category) => (
-          <a
+          <Link
             key={category.id}
-            href={`/find?category=${encodeURIComponent(category.slug)}`}
+            to="/find" search={{category:category.slug}}
             className="panel group flex flex-col overflow-hidden transition-colors duration-100 hover:bg-panel-low"
           >
             <div className="aspect-[16/9] w-full border-b border-hairline bg-panel-low">
@@ -55,7 +57,7 @@ function Categories() {
                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
               </span>
             </div>
-          </a>
+          </Link>
         ))}
       </div>
     </WorkspaceShell>

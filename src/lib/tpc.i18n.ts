@@ -1,6 +1,9 @@
 export type Lang = "en" | "ne";
 
 export const dict = {
+  addRecord:{en:"Add record",ne:"अभिलेख थप्नुहोस्"},
+  editRecord:{en:"Edit",ne:"सम्पादन"},
+  sendInquiry:{en:"Send inquiry",ne:"अनुरोध पठाउनुहोस्"},
   previous:{en:"Previous",ne:"अघिल्लो"},
   next:{en:"Next",ne:"अर्को"},
   sampleNotice:{en:"Sample catalog — names, prices, stock and specifications are for demonstration only. Confirm all details with TPC before ordering.",ne:"नमुना सूची — नाम, मूल्य, स्टक र विवरण प्रदर्शनका लागि मात्र हुन्। अर्डरअघि TPC सँग पुष्टि गर्नुहोस्।"},

@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import {LoadFailure,MissingPage} from "@/components/tpc/chrome";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { PageHeader, Panel, WorkspaceShell, siteNav } from "@/components/tpc/chrome";
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/about")({
       "T.P.C Power Solutions provides power backup and electrical solutions in Nepal.",
     ),
   }),
+  errorComponent:LoadFailure,notFoundComponent:MissingPage,
   loader: ({ context }) => context.queryClient.ensureQueryData(siteOptions),
   component: About,
 });
@@ -37,13 +39,13 @@ function About() {
               ? "यो पृष्ठका लागि सामग्री अझै थपिएको छैन।"
               : "Website content for this page has not been added yet."}
         </p>
-        <a
-          href="/contact"
+        <Link
+          to="/contact"
           className="mt-2 inline-flex w-fit items-center gap-2 rounded bg-signal px-4 py-2 font-display text-label-md text-on-red transition-colors duration-100 hover:bg-signal-hover"
         >
           <span className="material-symbols-outlined text-[18px]">call</span>
           {t("homeContact")}
-        </a>
+        </Link>
       </Panel>
     </WorkspaceShell>
   );

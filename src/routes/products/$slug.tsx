@@ -1,4 +1,5 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import {LoadFailure,MissingPage} from "@/components/tpc/chrome";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { PageHeader, Panel, WorkspaceShell, siteNav } from "@/components/tpc/chrome";
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/products/$slug")({
       ),
     };
   },
+  errorComponent:LoadFailure,notFoundComponent:MissingPage,
   loader: ({ context, params }) => context.queryClient.ensureQueryData(productOptions(params.slug)),
   component: ProductDetail,
 });
@@ -29,7 +31,7 @@ function ProductDetail() {
   const { data } = useSuspenseQuery(productOptions(slug));
   const product = data as Product | null;
   const { lang, t } = useLanguage();
-  const { add, compareIds, toggleCompare } = useCart();
+  const { add, compareIds, toggleCompare,hydrated } = useCart();
 
   if (!product) throw notFound();
 
@@ -43,13 +45,13 @@ function ProductDetail() {
         kicker={t("navFind")}
         title={localized(lang, product.name, product.name_ne)}
         action={
-          <a
-            href="/find"
+          <Link
+            to="/find"
             className="inline-flex items-center gap-1 font-display text-label-md text-navy underline-offset-4 hover:underline"
           >
             {t("continueShopping")}
             <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-          </a>
+          </Link>
         }
       />
 
@@ -89,7 +91,7 @@ function ProductDetail() {
             <div className="flex flex-wrap gap-2 pt-1">
               <button
                 type="button"
-                disabled={!buyable}
+                disabled={!buyable||!hydrated}
                 onClick={() => {
                   add(product.id);
                   toast(t("addedToCart"));
@@ -108,12 +110,12 @@ function ProductDetail() {
               >
                 {t("addToCompare")}
               </button>
-              <a
-                href={`/quote?subject=${encodeURIComponent(product.name)}`}
+              <Link
+                to="/quote" search={{subject:product.name}}
                 className="rounded border border-hairline bg-panel px-4 py-2.5 font-display text-label-lg text-navy transition-colors duration-100 hover:bg-panel-low"
               >
                 {t("askTechnicalTeam")}
-              </a>
+              </Link>
             </div>
           </Panel>
 

@@ -1,3 +1,5 @@
+import {useServerFn} from "@tanstack/react-start";
+import {useMutation} from "@tanstack/react-query";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -23,6 +25,8 @@ export const Route = createFileRoute("/checkout")({
 function Checkout() {
   const { items, cartId, clear, hydrated } = useCart();
   const { lang, t } = useLanguage();
+  const save=useServerFn(saveCart),place=useServerFn(placeOrder);
+  const saveMutation=useMutation({mutationFn:save}),orderMutation=useMutation({mutationFn:place});
   const query = useQuery(productsByIdsOptions(items.map((i) => i.product_id)));
   const products = (query.data ?? []) as Product[];
 
@@ -53,7 +57,7 @@ function Checkout() {
 
     setSending(true);
     try {
-      await saveCart({
+      await saveMutation.mutateAsync({
         data: {
           id: cartId,
           items: lines.map((line) => ({
@@ -62,7 +66,7 @@ function Checkout() {
           })),
         },
       });
-      const result = await placeOrder({
+      const result = await orderMutation.mutateAsync({
         data: {
           cart_id: cartId,
           name: values.name.trim(),
@@ -105,7 +109,8 @@ function Checkout() {
     <WorkspaceShell nav={siteNav}>
       <PageHeader kicker={t("checkout")} title={t("checkout")} />
 
-      {!hydrated || lines.length === 0 ? (
+      <p className="text-body-md text-ink-soft">{t("orderNote")}</p>
+      {!hydrated || query.isPending ? <p>{t("loading")}</p> : query.isError ? <p>{t("errorTitle")}</p> : lines.length === 0 ? (
         <div className="flex flex-col gap-4">
           <EmptyState message={t("emptyCart")} />
           <Link

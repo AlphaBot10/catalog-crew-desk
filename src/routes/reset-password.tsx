@@ -27,7 +27,10 @@ function ResetPassword() {
     import("@/integrations/supabase/client")
       .then(async ({ supabase }) => {
         const { data } = await supabase.auth.getSession();
-        if (!cancelled) setReady(Boolean(data.session));
+        const type=new URLSearchParams(window.location.hash.slice(1)).get("type");
+        const recovery=type==="recovery"||type==="invite";
+        if(recovery)sessionStorage.setItem("tpc-recovery","true");
+        if (!cancelled) setReady(Boolean(data.session)&&(recovery||sessionStorage.getItem("tpc-recovery")==="true"));
       })
       .catch(() => {
         if (!cancelled) setReady(false);
@@ -53,9 +56,10 @@ function ResetPassword() {
       const { supabase } = await import("@/integrations/supabase/client");
       const { error: updateError } = await supabase.auth.updateUser({ password });
       if (updateError) {
-        setError(updateError.message);
+        setError(t("errorTitle"));
         return;
       }
+      sessionStorage.removeItem("tpc-recovery");
       toast(t("passwordUpdated"));
       await navigate({ to: "/admin" });
     } catch {

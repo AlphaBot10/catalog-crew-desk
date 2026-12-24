@@ -34,7 +34,7 @@ function Cart() {
     <WorkspaceShell nav={siteNav}>
       <PageHeader kicker={t("navCart")} title={t("navCart")} body={`${count} ${t("results")}`} />
 
-      {lines.length === 0 ? (
+      {query.isPending ? <p>{t("loading")}</p> : query.isError ? <p>{t("errorTitle")}</p> : lines.length === 0 ? (
         <div className="flex flex-col gap-4">
           <EmptyState message={t("emptyCart")} />
           <Link

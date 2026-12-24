@@ -1,142 +1,24 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
-
-import {
-  CART_ID_STORAGE_KEY,
-  CART_STORAGE_KEY,
-  COMPARE_STORAGE_KEY,
-  isUuid,
-  readJson,
-  sanitizeIds,
-  sanitizeItems,
-  writeJson,
-  type CartItem,
-} from "@/lib/tpc.cart";
-
-type CartValue = {
-  items: CartItem[];
-  cartId: string;
-  count: number;
-  hydrated: boolean;
-  add: (productId: string, quantity?: number) => void;
-  setQuantity: (productId: string, quantity: number) => void;
-  remove: (productId: string) => void;
-  clear: () => void;
-  compareIds: string[];
-  toggleCompare: (productId: string) => void;
-  clearCompare: () => void;
-};
-
-const CartContext = createContext<CartValue | null>(null);
-
-function freshId(): string {
-  return typeof crypto !== "undefined" && "randomUUID" in crypto
-    ? crypto.randomUUID()
-    : `c-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+import {createContext,useCallback,useContext,useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
+import {useServerFn} from '@tanstack/react-start';
+import {toast} from 'sonner';
+import {CART_ID_STORAGE_KEY,COMPARE_STORAGE_KEY,isUuid,readJson,sanitizeIds,writeJson,type CartItem} from '@/lib/tpc.cart';
+import {getCart,saveCart} from '@/lib/tpc.functions';
+import {useLanguage} from './language';
+type CartValue={items:CartItem[];cartId:string;count:number;hydrated:boolean;add:(id:string,qty?:number)=>void;setQuantity:(id:string,qty:number)=>void;remove:(id:string)=>void;clear:()=>void;compareIds:string[];toggleCompare:(id:string)=>void;clearCompare:()=>void};
+const CartContext=createContext<CartValue|null>(null);
+export function CartProvider({children}:{children:ReactNode}){
+ const [items,setItems]=useState<CartItem[]>([]),[cartId,setCartId]=useState(''),[compareIds,setCompareIds]=useState<string[]>([]),[hydrated,setHydrated]=useState(false);
+ const persist=useServerFn(saveCart);const {t}=useLanguage();const pending=useRef(Promise.resolve());const dirty=useRef(false);
+ useEffect(()=>{let live=true;async function restore(){let stored:string|null=null;try{stored=window.localStorage.getItem(CART_ID_STORAGE_KEY);}catch{}const id=isUuid(stored)?stored:crypto.randomUUID();try{window.localStorage.setItem(CART_ID_STORAGE_KEY,id);}catch{}setCartId(id);setCompareIds(sanitizeIds(readJson(COMPARE_STORAGE_KEY,[])).slice(0,4));try{const lines=await getCart({data:{id}});if(live){setItems(lines.map(line=>({product_id:line.product.id,quantity:line.quantity})));setHydrated(true);}}catch{if(live){setHydrated(true);toast(t('errorTitle'));}}}void restore();return ()=>{live=false;};},[]);
+ useEffect(()=>{if(hydrated&&dirty.current){dirty.current=false;pending.current=pending.current.then(async()=>{await persist({data:{id:cartId,items}});}).catch(()=>{toast(t('errorTitle'));});}},[items,cartId,hydrated,persist,t]);
+ useEffect(()=>{if(hydrated)writeJson(COMPARE_STORAGE_KEY,compareIds);},[compareIds,hydrated]);
+ const add=useCallback((id:string,qty=1)=>{dirty.current=true;setItems(old=>{const found=old.find(i=>i.product_id===id);return found?old.map(i=>i.product_id===id?{...i,quantity:Math.min(100,i.quantity+qty)}:i):[...old,{product_id:id,quantity:Math.max(1,Math.min(100,Math.trunc(qty)))}];});},[]);
+ const setQuantity=useCallback((id:string,qty:number)=>{dirty.current=true;setItems(old=>qty<1?old.filter(i=>i.product_id!==id):old.map(i=>i.product_id===id?{...i,quantity:Math.min(100,Math.max(1,Math.trunc(qty)))}:i));},[]);
+ const remove=useCallback((id:string)=>{dirty.current=true;setItems(old=>old.filter(i=>i.product_id!==id));},[]);
+ const clear=useCallback(()=>{dirty.current=false;setItems([]);const id=crypto.randomUUID();setCartId(id);try{window.localStorage.setItem(CART_ID_STORAGE_KEY,id);}catch{}},[]);
+ const toggleCompare=useCallback((id:string)=>setCompareIds(old=>old.includes(id)?old.filter(i=>i!==id):old.length<4?[...old,id]:old),[]);
+ const clearCompare=useCallback(()=>setCompareIds([]),[]);
+ const value=useMemo(()=>({items,cartId,count:items.reduce((sum,i)=>sum+i.quantity,0),hydrated,add,setQuantity,remove,clear,compareIds,toggleCompare,clearCompare}),[items,cartId,hydrated,add,setQuantity,remove,clear,compareIds,toggleCompare,clearCompare]);
+ return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
-
-export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
-  const [cartId, setCartId] = useState("");
-  const [compareIds, setCompareIds] = useState<string[]>([]);
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
-    setItems(sanitizeItems(readJson<unknown>(CART_STORAGE_KEY, [])));
-    setCompareIds(sanitizeIds(readJson<unknown>(COMPARE_STORAGE_KEY, [])));
-    const stored = window.localStorage.getItem(CART_ID_STORAGE_KEY);
-    const id = isUuid(stored) ? stored : freshId();
-    window.localStorage.setItem(CART_ID_STORAGE_KEY, id);
-    setCartId(id);
-    setHydrated(true);
-  }, []);
-
-  useEffect(() => {
-    if (hydrated) writeJson(CART_STORAGE_KEY, items);
-  }, [items, hydrated]);
-
-  useEffect(() => {
-    if (hydrated) writeJson(COMPARE_STORAGE_KEY, compareIds);
-  }, [compareIds, hydrated]);
-
-  const add = useCallback((productId: string, quantity = 1) => {
-    setItems((current) => {
-      const found = current.find((i) => i.product_id === productId);
-      if (found) {
-        return current.map((i) =>
-          i.product_id === productId
-            ? { ...i, quantity: Math.min(100, i.quantity + quantity) }
-            : i,
-        );
-      }
-      return [...current, { product_id: productId, quantity: Math.min(100, Math.max(1, quantity)) }];
-    });
-  }, []);
-
-  const setQuantity = useCallback((productId: string, quantity: number) => {
-    setItems((current) =>
-      quantity < 1
-        ? current.filter((i) => i.product_id !== productId)
-        : current.map((i) =>
-            i.product_id === productId
-              ? { ...i, quantity: Math.min(100, Math.max(1, Math.trunc(quantity))) }
-              : i,
-          ),
-    );
-  }, []);
-
-  const remove = useCallback((productId: string) => {
-    setItems((current) => current.filter((i) => i.product_id !== productId));
-  }, []);
-
-  const clear = useCallback(() => {
-    setItems([]);
-    const id = freshId();
-    window.localStorage.setItem(CART_ID_STORAGE_KEY, id);
-    setCartId(id);
-  }, []);
-
-  const toggleCompare = useCallback((productId: string) => {
-    setCompareIds((current) =>
-      current.includes(productId)
-        ? current.filter((i) => i !== productId)
-        : current.length >= 4
-          ? current
-          : [...current, productId],
-    );
-  }, []);
-
-  const clearCompare = useCallback(() => setCompareIds([]), []);
-
-  const value = useMemo<CartValue>(
-    () => ({
-      items,
-      cartId,
-      count: items.reduce((sum, i) => sum + i.quantity, 0),
-      hydrated,
-      add,
-      setQuantity,
-      remove,
-      clear,
-      compareIds,
-      toggleCompare,
-      clearCompare,
-    }),
-    [items, cartId, hydrated, add, setQuantity, remove, clear, compareIds, toggleCompare, clearCompare],
-  );
-
-  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
-}
-
-export function useCart(): CartValue {
-  const value = useContext(CartContext);
-  if (!value) throw new Error("useCart must be used inside CartProvider");
-  return value;
-}
+export function useCart(){const value=useContext(CartContext);if(!value)throw new Error('Cart provider missing');return value;}

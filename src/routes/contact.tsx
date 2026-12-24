@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { PageHeader, WorkspaceShell, siteNav } from "@/components/tpc/chrome";
 import { InquiryForm } from "@/components/tpc/inquiry-form";
@@ -30,13 +30,13 @@ function Contact() {
         <div className="panel flex flex-col gap-3 p-5">
           <h2 className="font-display text-title-md text-ink">{t("navSupport")}</h2>
           <p className="text-body-md text-ink-muted">{t("homeBody")}</p>
-          <a
-            href="/quote"
+          <Link
+            to="/quote"
             className="mt-auto inline-flex w-fit items-center gap-2 rounded bg-navy px-4 py-2 font-display text-label-md text-on-navy transition-colors duration-100 hover:bg-navy-hover"
           >
             <span className="material-symbols-outlined text-[18px]">request_quote</span>
             {t("navQuote")}
-          </a>
+          </Link>
         </div>
       </div>
     </WorkspaceShell>

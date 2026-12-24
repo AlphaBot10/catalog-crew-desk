@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import {LoadFailure,MissingPage} from "@/components/tpc/chrome";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { PageHeader, Panel, WorkspaceShell, siteNav } from "@/components/tpc/chrome";
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/services")({
       "Installation, repair, maintenance, site survey and consultation services from T.P.C Power Solutions.",
     ),
   }),
+  errorComponent:LoadFailure,notFoundComponent:MissingPage,
   loader: ({ context }) => context.queryClient.ensureQueryData(siteOptions),
   component: Services,
 });
@@ -40,13 +42,13 @@ function Services() {
             <p className="text-body-md text-ink-muted">
               {localized(lang, service.description, service.description_ne)}
             </p>
-            <a
-              href={`/quote?service=${encodeURIComponent(service.slug)}`}
+            <Link
+              to="/quote" search={{service:service.slug}}
               className="mt-auto inline-flex w-fit items-center gap-1 rounded border border-hairline bg-panel px-3 py-2 font-display text-label-md text-navy transition-colors duration-100 hover:bg-panel-low"
             >
               {t("requestService")}
               <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-            </a>
+            </Link>
           </Panel>
         ))}
       </div>

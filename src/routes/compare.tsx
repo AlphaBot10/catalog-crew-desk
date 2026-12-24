@@ -24,7 +24,7 @@ function Compare() {
   const products = (query.data ?? []) as Product[];
 
   const specKeys = Array.from(
-    new Set(products.flatMap((p) => Object.keys(p.specifications ?? {}))),
+    new Set(products.flatMap((p) => Object.keys((lang==="ne"?p.specifications_ne:p.specifications) ?? {}))),
   );
 
   return (

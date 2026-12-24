@@ -1,3 +1,5 @@
+import {useServerFn} from "@tanstack/react-start";
+import {useMutation} from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -16,6 +18,8 @@ export function InquiryForm({
   defaultMessage?: string;
 }) {
   const { lang, t } = useLanguage();
+  const send=useServerFn(sendInquiry);
+  const mutation=useMutation({mutationFn:send});
   const [values, setValues] = useState({
     name: "",
     email: "",
@@ -42,7 +46,7 @@ export function InquiryForm({
 
     setSending(true);
     try {
-      await sendInquiry({
+      await mutation.mutateAsync({
         data: {
           name: values.name.trim(),
           email: values.email.trim(),
@@ -139,7 +143,7 @@ export function InquiryForm({
         disabled={sending}
         className="w-fit rounded bg-signal px-5 py-2.5 font-display text-label-lg text-on-red transition-colors duration-100 hover:bg-signal-hover disabled:bg-panel-high disabled:text-ink-muted"
       >
-        {sending ? t("sending") : t("navQuote")}
+        {sending ? t("sending") : t(kind==="contact"?"sendInquiry":"navQuote")}
       </button>
     </form>
   );

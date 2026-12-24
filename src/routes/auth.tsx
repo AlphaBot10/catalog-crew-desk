@@ -19,6 +19,8 @@ function Auth() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
+  const [resetSent,setResetSent]=useState(false);
+  async function forgot(){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setError(t("invalidEmail"));return;}setSending(true);try{const {supabase}=await import("@/integrations/supabase/client");const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:`${window.location.origin}/reset-password`});if(error)throw error;setResetSent(true);setError("");}catch{setError(t("errorTitle"));}finally{setSending(false);}}
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -31,7 +33,7 @@ function Auth() {
         password,
       });
       if (signInError) {
-        setError(signInError.message);
+        setError(t("errorTitle"));
         return;
       }
       await navigate({ to: "/admin" });
@@ -79,12 +81,7 @@ function Auth() {
           </button>
         </form>
 
-        <a
-          href="/reset-password"
-          className="font-display text-label-md text-navy underline-offset-4 hover:underline"
-        >
-          {t("updatePassword")}
-        </a>
+        {resetSent?<p role="status" className="text-ok-ink">{t("checkEmail")}</p>:<button type="button" disabled={sending} onClick={()=>{void forgot();}} className="text-left font-display text-label-md text-navy underline-offset-4 hover:underline">{t("resetLink")}</button>}
       </Panel>
     </WorkspaceShell>
   );

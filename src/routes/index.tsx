@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import {LoadFailure,MissingPage} from "@/components/tpc/chrome";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { PageHeader, Panel, WorkspaceShell, siteNav } from "@/components/tpc/chrome";
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/")({
       "Search T.P.C Power Solutions equipment capacities, compare specifications and request a quotation in English or Nepali.",
     ),
   }),
+  errorComponent:LoadFailure,notFoundComponent:MissingPage,
   loader: ({ context }) => context.queryClient.ensureQueryData(siteOptions),
   component: Overview,
 });
@@ -36,20 +38,20 @@ function Overview() {
             </h1>
             <p className="mt-4 max-w-xl text-body-lg text-navy-subtle">{t("homeBody")}</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href="/find"
+              <Link
+                to="/find"
                 className="inline-flex items-center gap-2 rounded bg-signal px-5 py-2.5 font-display text-label-lg text-on-red transition-colors duration-100 hover:bg-signal-hover"
               >
                 <span className="material-symbols-outlined text-[20px]">manage_search</span>
                 {t("navFind")}
-              </a>
-              <a
-                href="/quote"
+              </Link>
+              <Link
+                to="/quote"
                 className="inline-flex items-center gap-2 rounded border border-navy-hover bg-navy-hover px-5 py-2.5 font-display text-label-lg text-on-navy transition-colors duration-100 hover:bg-navy"
               >
                 <span className="material-symbols-outlined text-[20px]">request_quote</span>
                 {t("navQuote")}
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -77,20 +79,20 @@ function Overview() {
           kicker={t("homeCategories")}
           title={t("navCategories")}
           action={
-            <a
-              href="/categories"
+            <Link
+              to="/categories"
               className="inline-flex items-center gap-1 font-display text-label-md text-navy underline-offset-4 hover:underline"
             >
               {t("browseCategory")}
               <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-            </a>
+            </Link>
           }
         />
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {categories.map((category) => (
-            <a
+          {categories.map((category,index) => (
+            <Link
               key={category.id}
-              href={`/find?category=${encodeURIComponent(category.slug)}`}
+              to="/find" search={{category:category.slug}}
               className="panel group flex flex-col overflow-hidden transition-colors duration-100 hover:bg-panel-low"
             >
               <div className="aspect-[16/9] w-full border-b border-hairline bg-panel-low">
@@ -98,7 +100,7 @@ function Overview() {
                   <img
                     src={category.image_url}
                     alt={localized(lang, category.name, category.name_ne)}
-                    loading="lazy"
+                    loading={index===0?"eager":"lazy"} fetchPriority={index===0?"high":"auto"} width={800} height={450}
                     className="h-full w-full object-cover"
                   />
                 ) : null}
@@ -117,7 +119,7 @@ function Overview() {
                   </span>
                 </span>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </section>
@@ -136,13 +138,13 @@ function Overview() {
               <p className="text-body-md text-ink-muted">
                 {localized(lang, service.description, service.description_ne)}
               </p>
-              <a
-                href={`/quote?service=${encodeURIComponent(service.slug)}`}
+              <Link
+                to="/quote" search={{service:service.slug}}
                 className="mt-auto inline-flex items-center gap-1 pt-2 font-display text-label-md text-navy underline-offset-4 hover:underline"
               >
                 {t("requestService")}
                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-              </a>
+              </Link>
             </Panel>
           ))}
         </div>
@@ -160,13 +162,13 @@ function Overview() {
             <p className="text-body-lg text-ink-soft">
               {localized(lang, about.body, about.body_ne)}
             </p>
-            <a
-              href="/contact"
+            <Link
+              to="/contact"
               className="mt-4 inline-flex w-fit items-center gap-2 rounded bg-signal px-4 py-2 font-display text-label-md text-on-red transition-colors duration-100 hover:bg-signal-hover"
             >
               <span className="material-symbols-outlined text-[18px]">call</span>
               {t("homeContact")}
-            </a>
+            </Link>
           </Panel>
         </section>
       ) : null}

@@ -6,9 +6,9 @@ import { useLanguage } from "@/components/tpc/language";
 import { formatPrice, localized, type Product } from "@/lib/tpc.types";
 import { cn } from "@/lib/utils";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product,priority=false }: { product: Product;priority?:boolean }) {
   const { lang, t } = useLanguage();
-  const { add, compareIds, toggleCompare } = useCart();
+  const { add, compareIds, toggleCompare,hydrated } = useCart();
   const inCompare = compareIds.includes(product.id);
   const buyable = product.published && product.price !== null && product.price > 0 && product.stock > 0;
 
@@ -19,7 +19,8 @@ export function ProductCard({ product }: { product: Product }) {
           <img
             src={product.image_url}
             alt={localized(lang, product.name, product.name_ne)}
-            loading="lazy"
+            loading={priority?"eager":"lazy"}
+            fetchPriority={priority?"high":"auto"} width={800} height={600}
             className="h-full w-full object-cover"
           />
         ) : (
@@ -45,8 +46,8 @@ export function ProductCard({ product }: { product: Product }) {
           {localized(lang, product.description, product.description_ne)}
         </p>
 
-        <dl className="grid grid-cols-2 gap-x-3 gap-y-1 border-t border-hairline pt-3 text-body-sm">
-          {Object.entries(product.specifications)
+        <dl className="grid grid-cols-1 gap-x-3 gap-y-1 border-t border-hairline pt-3 text-body-sm">
+          {Object.entries(lang==="ne"?product.specifications_ne:product.specifications)
             .slice(0, 4)
             .map(([key, value]) => (
               <div key={key} className="flex justify-between gap-2">
@@ -56,7 +57,7 @@ export function ProductCard({ product }: { product: Product }) {
             ))}
         </dl>
 
-        <div className="mt-auto flex items-center justify-between gap-2 pt-1">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
           <span className="font-display text-title-md text-navy tabular-nums">
             {formatPrice(product.price, lang)}
           </span>
@@ -65,7 +66,7 @@ export function ProductCard({ product }: { product: Product }) {
               type="button"
               onClick={() => {
                 toggleCompare(product.id);
-                toast(inCompare ? "Removed from comparison" : "Added to comparison");
+                toast(t("compareSelected"));
               }}
               aria-pressed={inCompare}
               className={cn(
@@ -79,7 +80,7 @@ export function ProductCard({ product }: { product: Product }) {
             </button>
             <button
               type="button"
-              disabled={!buyable}
+              disabled={!buyable||!hydrated}
               onClick={() => {
                 add(product.id);
                 toast(t("addedToCart"));

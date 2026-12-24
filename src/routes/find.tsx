@@ -1,3 +1,4 @@
+import {LoadFailure,MissingPage} from "@/components/tpc/chrome";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -17,6 +18,7 @@ export const Route = createFileRoute("/find")({
   }),
   validateSearch: z.object({q:z.string().optional(),category:z.string().optional(),page:z.number().default(1).catch(1),sort:z.string().default("name").catch("name"),stock:z.boolean().default(false).catch(false)}),
   loaderDeps: ({search})=>search,
+  errorComponent:LoadFailure,notFoundComponent:MissingPage,
   loader: async ({ context,deps }) => {await Promise.all([context.queryClient.ensureQueryData(siteOptions),context.queryClient.ensureQueryData(catalogOptions(deps))]);},
   component: Find,
 });
@@ -130,8 +132,8 @@ function Find() {
             <EmptyState message={t("noResults")} />
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
+              {products.map((product,index) => (
+                <ProductCard key={product.id} product={product} priority={index===0} />
               ))}
             </div>
           )}

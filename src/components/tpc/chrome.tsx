@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Link, linkOptions, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, linkOptions, useNavigate, useRouterState,useRouter } from "@tanstack/react-router";
 import { toast } from "sonner";
 
 import { useLanguage } from "@/components/tpc/language";
@@ -367,3 +367,6 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
 export function notify(text: string) {
   toast(text);
 }
+
+export function LoadFailure({reset}:{reset:()=>void}) {const {t}=useLanguage();const router=useRouter();return <div className="panel m-6 p-6"><h1 className="font-display text-headline-md">{t('errorTitle')}</h1><p className="my-4 text-ink-soft">{t('restricted')}</p><button className="tpc-primary" onClick={()=>{void router.invalidate().then(reset);}}>{t('retry')}</button><Link to="/" className="tpc-secondary ml-2">{t('backToSite')}</Link></div>;}
+export function MissingPage(){const {t}=useLanguage();return <div className="panel m-6 p-6"><h1>404</h1><Link to="/" className="tpc-secondary">{t('backToSite')}</Link></div>;}

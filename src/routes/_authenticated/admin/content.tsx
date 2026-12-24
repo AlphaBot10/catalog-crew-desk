@@ -1,5 +1,8 @@
+import {z} from 'zod';
+import {LoadFailure,MissingPage} from "@/components/tpc/chrome";
 import {createFileRoute} from '@tanstack/react-router';
 import {AdminResource,resourceOptions} from '@/components/tpc/admin-resource';
 import {metadata} from '@/lib/tpc.queries';
-export const Route=createFileRoute('/_authenticated/admin/content')({head:()=>({meta:metadata('Manage content','Manage bilingual TPC content.')}),loader:({context})=>context.queryClient.ensureQueryData(resourceOptions('content')),component:Page});
+export const Route=createFileRoute('/_authenticated/admin/content')({head:()=>({meta:metadata('Manage content','Manage bilingual TPC content.')}),errorComponent:LoadFailure,notFoundComponent:MissingPage,
+  validateSearch:z.object({page:z.number().default(1).catch(1),q:z.string().default("").catch("")}),loaderDeps:({search})=>search,loader:({context,deps})=>context.queryClient.ensureQueryData(resourceOptions('content',deps.page,deps.q)),component:Page});
 function Page(){return <AdminResource kind="content"/>;}
