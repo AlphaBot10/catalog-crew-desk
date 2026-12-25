@@ -1,6 +1,6 @@
 import {useServerFn} from "@tanstack/react-start";
 import {useMutation} from "@tanstack/react-query";
-import { useState } from "react";
+import { useState,useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -32,6 +32,7 @@ function Checkout() {
 
   const [values, setValues] = useState({ name: "", email: "", phone: "", address: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const submitLock=useRef(false);
   const [sending, setSending] = useState(false);
   const [orderId, setOrderId] = useState<string | null>(null);
 
@@ -47,6 +48,7 @@ function Checkout() {
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
+    if(submitLock.current)return;
     const next: Record<string, string> = {};
     if (values.name.trim().length < 2) next['name'] = t("required");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) next['email'] = t("invalidEmail");
@@ -55,6 +57,7 @@ function Checkout() {
     setErrors(next);
     if (Object.keys(next).length || !lines.length) return;
 
+    submitLock.current=true;
     setSending(true);
     try {
       await saveMutation.mutateAsync({
@@ -81,6 +84,7 @@ function Checkout() {
     } catch {
       toast(t("errorTitle"));
     } finally {
+      submitLock.current=false;
       setSending(false);
     }
   }
@@ -110,6 +114,7 @@ function Checkout() {
       <PageHeader kicker={t("checkout")} title={t("checkout")} />
 
       <p className="text-body-md text-ink-soft">{t("orderNote")}</p>
+      <p className="border-l-2 border-signal pl-3 text-body-md text-ink-soft">{t("paymentUnavailable")}</p>
       {!hydrated || query.isPending ? <p>{t("loading")}</p> : query.isError ? <p>{t("errorTitle")}</p> : lines.length === 0 ? (
         <div className="flex flex-col gap-4">
           <EmptyState message={t("emptyCart")} />

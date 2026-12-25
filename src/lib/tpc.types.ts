@@ -11,6 +11,7 @@ export type Product = {
   price: number | null;
   stock: number;
   image_url: string;
+  gallery_urls?:string[];
   specifications: Record<string, string>;
   specifications_ne: Record<string, string>;
   published: boolean;

@@ -14,6 +14,7 @@ const productInput = z.object({
   price: z.number().nonnegative().nullish(),
   stock: z.number().int().min(0).max(100000).default(0),
   image_url: z.string().trim().max(600).default(""),
+  gallery_urls:z.array(z.url().max(600)).max(10).default([]),
   specifications: z.record(z.string(), z.string()).default({}),
   specifications_ne: z.record(z.string(), z.string()).default({}),
   published: z.boolean().default(false),

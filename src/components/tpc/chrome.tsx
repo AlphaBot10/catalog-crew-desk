@@ -190,6 +190,25 @@ function SearchBox() {
   );
 }
 
+function PublicShell({children}:{children:ReactNode}) {
+  const {t}=useLanguage();const {count}=useCart();const [open,setOpen]=useState(false);
+  const mainNav=siteNav.filter(item=>['/','/find','/services','/about','/contact'].includes(item.to));
+  return <div className="min-h-screen bg-ground">
+    <div className="bg-navy text-on-navy"><div className="mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-5 py-2 text-label-sm"><span>{t('brandNote')}</span><a className="shrink-0" href="tel:9855052410">9855052410</a></div></div>
+    <header className="sticky top-0 z-20 border-b border-hairline bg-panel">
+      <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-5 py-5">
+        <Link to="/" className="min-w-0 font-display text-[18px] font-bold leading-tight tracking-tight text-navy sm:text-[24px]">{t('brand')}<span className="mt-1 block text-label-sm font-medium tracking-normal text-ink-soft">{t('brandTag')}</span></Link>
+        <div className="flex shrink-0 items-center gap-2"><LanguageSwitcher/><Link to="/cart" aria-label={t('navCart')} className="relative rounded border border-hairline p-2.5 text-navy"><Icon name="shopping_cart" className="text-[20px]"/>{count>0&&<span className="absolute -right-1 -top-1 rounded bg-signal px-1 text-label-sm text-on-red">{count}</span>}</Link>
+        <Sheet open={open} onOpenChange={setOpen}><SheetTrigger aria-label={t('openMenu')} className="rounded border border-hairline p-2.5 text-navy lg:hidden"><Icon name="menu" className="text-[20px]"/></SheetTrigger><SheetContent side="right" className="bg-panel"><SheetTitle>{t('brand')}</SheetTitle><nav aria-label={t('navigation')} className="mt-6 flex flex-col gap-1">{siteNav.map(item=><Link key={item.to} to={item.to} onClick={()=>setOpen(false)} className="border-b border-hairline py-3 font-display text-navy">{t(item.label)}</Link>)}<Link to="/quote" onClick={()=>setOpen(false)} className="tpc-primary mt-4">{t('navQuote')}</Link></nav></SheetContent></Sheet>
+        <Link to="/quote" className="tpc-primary ml-2 hidden lg:inline-flex">{t('navQuote')}</Link></div>
+      </div>
+      <div className="border-t border-hairline"><div className="mx-auto flex max-w-[1280px] items-center justify-between gap-8 px-5 py-3"><nav aria-label={t('navigation')} className="hidden shrink-0 items-center gap-6 lg:flex">{mainNav.map(item=><Link key={item.to} to={item.to} activeOptions={{exact:item.to==='/'}} className="font-display text-label-lg text-ink-soft [&.active]:font-bold [&.active]:text-signal-ink hover:text-navy">{t(item.label)}</Link>)}</nav><div className="w-full lg:max-w-xs"><SearchBox/></div></div></div>
+    </header>
+    <main className="mx-auto flex min-h-[50vh] w-full max-w-[1280px] flex-col gap-8 px-5 py-8 lg:py-12">{children}</main>
+    <footer className="bg-navy text-on-navy"><div className="mx-auto grid max-w-[1280px] gap-8 px-5 py-12 md:grid-cols-[1.3fr_1fr_1fr]"><div><h2 className="font-display text-title-lg font-bold">{t('brand')}</h2><p className="mt-3 max-w-sm text-body-md text-navy-subtle">{t('footerBody')}</p><p className="mt-5 text-body-md text-navy-subtle">{t('brandNote')}</p></div><nav aria-label={t('footerNavigation')} className="grid content-start gap-3 text-body-md">{siteNav.filter(item=>['/find','/categories','/services','/about','/contact','/compare'].includes(item.to)).map(item=><Link key={item.to} to={item.to} className="hover:underline">{t(item.label)}</Link>)}</nav><div className="flex flex-col items-start gap-3 text-body-md"><h3 className="font-display font-bold">{t('navContact')}</h3><a href="tel:9855052410">9855052410</a><a href="mailto:info.tpc.np@gmail.com" className="break-all">info.tpc.np@gmail.com</a><Link to="/quote" className="mt-2 border-b border-signal pb-1">{t('navQuote')} →</Link></div></div><div className="border-t border-navy-hover"><div className="mx-auto flex max-w-[1280px] flex-wrap justify-between gap-3 px-5 py-5 text-label-sm text-navy-subtle"><span>© {t('brand')}</span><Link to="/admin">{t('navAdmin')}</Link><a href="https://tpcpowersolutions.com/" target="_blank" rel="noreferrer">tpcpowersolutions.com</a></div></div></footer>
+  </div>;
+}
+
 export function WorkspaceShell({
   nav,
   children,
@@ -203,6 +222,7 @@ export function WorkspaceShell({
   const { count } = useCart();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
+  if (!admin) return <PublicShell>{children}</PublicShell>;
   return (
     <div className="flex min-h-screen flex-col bg-ground lg:flex-row">
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-navy-hover bg-navy text-on-navy lg:flex">
@@ -214,7 +234,7 @@ export function WorkspaceShell({
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
               <SheetTrigger
-                aria-label="Open navigation menu"
+                aria-label={t("openMenu")}
                 className="inline-flex items-center justify-center rounded border border-hairline p-2 text-navy hover:bg-panel-low lg:hidden"
               >
                 <Icon name="menu" className="text-[22px]" />
@@ -275,7 +295,6 @@ export function WorkspaceShell({
         </header>
 
         <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-6 p-4 lg:p-6">
-          {!admin && <div className="rounded border border-hairline bg-warn-subtle px-4 py-3 text-body-sm text-warn-ink">{t("sampleNotice")}</div>}
           {children}
         </main>
 
@@ -347,6 +366,7 @@ export function EmptyState({ message }: { message: string }) {
 }
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
+  const {t}=useLanguage();
   return (
     <div className="flex flex-col items-center gap-3 rounded border border-signal-subtle bg-signal-subtle px-6 py-10 text-center">
       <Icon name="error" className="text-[28px] text-signal-ink" />
@@ -357,7 +377,7 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
           onClick={onRetry}
           className="rounded border border-hairline bg-panel px-4 py-2 font-display text-label-md text-navy hover:bg-panel-low"
         >
-          Retry
+          {t("retry")}
         </button>
       ) : null}
     </div>

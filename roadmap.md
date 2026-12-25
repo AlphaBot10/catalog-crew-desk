@@ -1,10 +1,11 @@
-# Current work
-- [ ] Seed sample catalog data (owner cannot export real data yet) — replace when a real export arrives.
-- [ ] Match uploaded workspace and category cards across desktop and mobile.
-- [ ] Catalog, details, search, filters, cart, checkout request and bilingual pages.
-- [ ] Cloud-backed inquiries, quotation requests and owner notifications.
-- [ ] Secure admin editing for catalog, services, content, orders and inquiries.
-- [ ] Super Admin staff creation, editing, deactivation and permission management.
-- [ ] First Super Admin account for chyavishek98@gmail.com.
-- [ ] Verify public flows and access restrictions.
-- [ ] Original logo and live payment configuration — waiting on owner.
+# Phase 2 checklist
+- [ ] Audit existing routes, catalog, permissions, forms and translations.
+- [ ] Refine public horizontal navigation, homepage and verified contacts; preserve admin rail.
+- [ ] Complete search, pagination, cart quotations and duplicate-safe request handling.
+- [ ] Verify customer forms, checkout, both languages and six viewport widths.
+- [ ] Verify staff editing, server permissions, session controls and account recovery.
+- [ ] Final tests and deployment/configuration review.
+- [ ] Genuine logo and UPS/servo photography — awaiting owner assets.
+- [ ] Verified catalog — samples remain labeled until replaced.
+- [ ] Live payments — deliberately unavailable, per Phase 2 brief.
+- [ ] Include Luminous/Exide batteries and Luminous inverters — exact models and genuine assets awaiting owner.

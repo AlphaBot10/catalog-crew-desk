@@ -8,6 +8,13 @@
       "when": 1797838584409,
       "tag": "0000_tpc_catalog_and_staff",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798204842849,
+      "tag": "0001_catalog_search_and_galleries",
+      "breakpoints": true
     }
   ]
 }

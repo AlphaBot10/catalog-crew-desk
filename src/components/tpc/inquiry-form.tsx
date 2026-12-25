@@ -1,6 +1,6 @@
 import {useServerFn} from "@tanstack/react-start";
 import {useMutation} from "@tanstack/react-query";
-import { useState } from "react";
+import { useState,useRef } from "react";
 import { toast } from "sonner";
 
 import { useLanguage } from "@/components/tpc/language";
@@ -29,6 +29,8 @@ export function InquiryForm({
     trap: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const submitLock=useRef(false);
+  const submissionId=useRef<string|undefined>(undefined);
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
 
@@ -37,6 +39,7 @@ export function InquiryForm({
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
+    if(submitLock.current)return;
     const next: Record<string, string> = {};
     if (values.name.trim().length < 2) next['name'] = t("required");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) next['email'] = t("invalidEmail");
@@ -44,14 +47,17 @@ export function InquiryForm({
     setErrors(next);
     if (Object.keys(next).length) return;
 
+    submitLock.current=true;
+    submissionId.current??=crypto.randomUUID();
     setSending(true);
     try {
       await mutation.mutateAsync({
         data: {
+          submission_id:submissionId.current,
           name: values.name.trim(),
           email: values.email.trim(),
           phone: values.phone.trim(),
-          subject: values.subject.trim() || t("navQuote"),
+          subject: values.subject.trim() || t(kind==="contact"?"navContact":"navQuote"),
           message: values.message.trim(),
           kind,
           language: lang,
@@ -64,6 +70,7 @@ export function InquiryForm({
     } catch {
       toast(t("errorTitle"));
     } finally {
+      submitLock.current=false;
       setSending(false);
     }
   }
@@ -75,7 +82,7 @@ export function InquiryForm({
         <p className="font-display text-title-md text-ink">{t("sentQuote")}</p>
         <button
           type="button"
-          onClick={() => setDone(false)}
+          onClick={() => {submissionId.current=undefined;setDone(false);}}
           className="rounded border border-hairline bg-panel px-4 py-2 font-display text-label-md text-navy hover:bg-panel-low"
         >
           {t("navQuote")}
@@ -92,7 +99,7 @@ export function InquiryForm({
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5">
           <span className="font-display text-label-md text-ink">{t("fName")}</span>
-          <input className={field} value={values.name} onChange={set("name")} autoComplete="name" />
+          <input className={field} value={values.name} onChange={set("name")} autoComplete="name" maxLength={100} />
           {errors['name'] ? <span className="text-body-sm text-signal-ink">{errors['name']}</span> : null}
         </label>
         <label className="flex flex-col gap-1.5">
@@ -102,17 +109,18 @@ export function InquiryForm({
             type="email"
             value={values.email}
             onChange={set("email")}
+            maxLength={254}
             autoComplete="email"
           />
           {errors['email'] ? <span className="text-body-sm text-signal-ink">{errors['email']}</span> : null}
         </label>
         <label className="flex flex-col gap-1.5">
           <span className="font-display text-label-md text-ink">{t("fPhone")}</span>
-          <input className={field} value={values.phone} onChange={set("phone")} autoComplete="tel" />
+          <input className={field} value={values.phone} onChange={set("phone")} autoComplete="tel" maxLength={30} />
         </label>
         <label className="flex flex-col gap-1.5">
           <span className="font-display text-label-md text-ink">{t("fSubject")}</span>
-          <input className={field} value={values.subject} onChange={set("subject")} />
+          <input className={field} value={values.subject} onChange={set("subject")} maxLength={200} />
         </label>
       </div>
 
@@ -120,6 +128,7 @@ export function InquiryForm({
         <span className="font-display text-label-md text-ink">{t("fMessage")}</span>
         <textarea
           className={`${field} min-h-36`}
+          maxLength={3000}
           value={values.message}
           onChange={set("message")}
         />

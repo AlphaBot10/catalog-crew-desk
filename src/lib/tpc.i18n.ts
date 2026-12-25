@@ -1,6 +1,22 @@
 export type Lang = "en" | "ne";
 
 export const dict = {
+  openMenu:{en:"Open navigation menu",ne:"नेभिगेसन मेनु खोल्नुहोस्"},
+  navigation:{en:"Main navigation",ne:"मुख्य नेभिगेसन"},
+  footerNavigation:{en:"Footer navigation",ne:"तलको नेभिगेसन"},
+  footerBody:{en:"Power equipment and technical services for your home, business and industrial operation.",ne:"घर, व्यवसाय र उद्योगका लागि पावर उपकरण र प्राविधिक सेवाहरू।"},
+  heroGuide:{en:"Find the right solution",ne:"उपयुक्त समाधान छान्नुहोस्"},
+  heroGuideBody:{en:"Tell us your load, backup needs and operating conditions. Our team can help you discuss suitable equipment.",ne:"आफ्नो लोड, ब्याकअप आवश्यकता र सञ्चालन अवस्था बताउनुहोस्। उपयुक्त उपकरणबारे हाम्रो टोलीसँग छलफल गर्नुहोस्।"},
+  featuredProducts:{en:"Explore the equipment catalog",ne:"उपकरण सूची हेर्नुहोस्"},
+  contactHeading:{en:"Let’s discuss your power requirements.",ne:"तपाईंको पावर आवश्यकताबारे कुरा गरौँ।"},
+  contactBody:{en:"From equipment selection to installation and maintenance, start with a conversation with TPC.",ne:"उपकरण छनोटदेखि जडान र मर्मतसम्म, TPC सँग कुराकानीबाट सुरु गर्नुहोस्।"},
+  sortRelevance:{en:"Relevance",ne:"सान्दर्भिकता"},
+  sortPriceDesc:{en:"Price, high to low",ne:"मूल्य, बढीबाट कम"},
+  quoteCart:{en:"Request a quote for these items",ne:"यी उपकरणका लागि कोटेशन माग्नुहोस्"},
+  paymentUnavailable:{en:"Online payment is not available. Submit an order request for TPC to confirm.",ne:"अनलाइन भुक्तानी उपलब्ध छैन। TPC ले पुष्टि गर्न अर्डर अनुरोध पठाउनुहोस्।"},
+  galleryImages:{en:"Additional image addresses (one per line)",ne:"थप तस्बिर ठेगाना (प्रति लाइन एक)"},
+  gallery:{en:"Product photographs",ne:"उपकरणका तस्बिरहरू"},
+  recoveryExpired:{en:"This password link is missing or expired. Request a new link from staff sign in.",ne:"पासवर्ड लिङ्क छैन वा म्याद सकिएको छ। कर्मचारी लगइनबाट नयाँ लिङ्क माग्नुहोस्।"},
   addRecord:{en:"Add record",ne:"अभिलेख थप्नुहोस्"},
   editRecord:{en:"Edit",ne:"सम्पादन"},
   sendInquiry:{en:"Send inquiry",ne:"अनुरोध पठाउनुहोस्"},
@@ -15,11 +31,11 @@ export const dict = {
   brand: { en: "T.P.C Power Solutions", ne: "टी.पी.सी पावर सोलुसन्स" },
   brandTag: { en: "Power Hub", ne: "पावर हब" },
   brandNote: {
-    en: "Bharatpur-2, Chitwan, Nepal",
-    ne: "भरतपुर-२, चितवन, नेपाल",
+    en: "Bharatpur-2, Kshetrapur, Chitwan, Nepal",
+    ne: "भरतपुर-२, क्षेत्रपुर, चितवन, नेपाल",
   },
 
-  navOverview: { en: "Overview", ne: "सारांश" },
+  navOverview: { en: "Home", ne: "गृहपृष्ठ" },
   navFind: { en: "Find Equipment", ne: "उपकरण खोज्नुहोस्" },
   navCategories: { en: "Product Categories", ne: "उपकरण श्रेणीहरू" },
   navCompare: { en: "Compare Products", ne: "उपकरण तुलना" },
@@ -96,7 +112,7 @@ export const dict = {
   fMessage: { en: "Message", ne: "सन्देश" },
   fAddress: { en: "Delivery address", ne: "डेलिभरी ठेगाना" },
   fService: { en: "Service", ne: "सेवा" },
-  required: { en: "This field is required", ne: "यो फल्ड आवश्यक छ" },
+  required: { en: "This field is required", ne: "यो विवरण आवश्यक छ" },
   tooShort: {
     en: "Please write at least 10 characters",
     ne: "कम्तीमा १० अक्षर लेख्नुहोस्",
@@ -112,14 +128,14 @@ export const dict = {
     ne: "तपाईंको अर्डर अनुरोध सुरक्षित भयो।",
   },
 
-  homeKicker: { en: "Engineering workspace", ne: "इन्जिनियरिङ कार्यक्षेत्र" },
+  homeKicker: { en: "Power solutions · Nepal", ne: "पावर समाधान · नेपाल" },
   homeTitle: {
-    en: "Power backup and electrical equipment, listed plainly.",
-    ne: "पावर ब्याकअप र विद्युतीय उपकरण, स्पष्ट सूचीसहित।",
+    en: "Power your business. Protect your operations.",
+    ne: "तपाईंको व्यवसायलाई ऊर्जा। सञ्चालनलाई सुरक्षा।",
   },
   homeBody: {
-    en: "Search capacities, compare specifications, add equipment to a cart or request a quotation. The catalog currently contains clearly labeled demonstration products.",
-    ne: "क्षमता खोज्नुहोस्, विवरण तुलना गर्नुहोस्, उपकरण कार्टमा थप्नुहोस् वा कोटेशन माग्नुहोस्। अहिले सूचीमा स्पष्ट रूपमा चिन्ह लगाइएका नमुना उपकरणहरू छन्।",
+    en: "Explore UPS systems, servo stabilizers, inverters and power equipment. Talk to TPC about backup power and electrical requirements for your home, business or industry.",
+    ne: "UPS, सर्वो स्टेबिलाइजर, इन्भर्टर र पावर उपकरण हेर्नुहोस्। घर, व्यवसाय वा उद्योगका लागि ब्याकअप पावर र विद्युतीय आवश्यकताबारे TPC सँग कुरा गर्नुहोस्।",
   },
   homeCategories: { en: "Equipment categories", ne: "उपकरण श्रेणीहरू" },
   homeServices: { en: "Technical services", ne: "प्राविधिक सेवाहरू" },

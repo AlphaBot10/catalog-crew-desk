@@ -30,6 +30,9 @@ function Contact() {
         <div className="panel flex flex-col gap-3 p-5">
           <h2 className="font-display text-title-md text-ink">{t("navSupport")}</h2>
           <p className="text-body-md text-ink-muted">{t("homeBody")}</p>
+          <a href="tel:9855052410" className="text-title-lg text-navy">9855052410</a>
+          <a href="mailto:info.tpc.np@gmail.com" className="break-all text-body-lg text-navy">info.tpc.np@gmail.com</a>
+          <p className="text-body-md text-ink-soft">{t("brandNote")}</p>
           <Link
             to="/quote"
             className="mt-auto inline-flex w-fit items-center gap-2 rounded bg-navy px-4 py-2 font-display text-label-md text-on-navy transition-colors duration-100 hover:bg-navy-hover"

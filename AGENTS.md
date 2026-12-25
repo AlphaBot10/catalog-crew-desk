@@ -30,6 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## TPC architecture
-- Use TanStack file routes and reusable workspace components; preserve the reference navigation rail across public and admin pages.
+- Use TanStack file routes and reusable workspace components; use horizontal public navigation and reserve the reference navigation rail for admin pages so customer and staff experiences remain distinct.
 - Store catalog, bilingual content, requests and carts in Lovable Cloud; price and availability checks run server-side.
 - Staff permissions live in user_roles, separate from minimal profiles; privileged staff actions verify the active Super Admin on the server.

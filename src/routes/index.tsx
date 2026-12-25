@@ -1,177 +1,20 @@
-import {LoadFailure,MissingPage} from "@/components/tpc/chrome";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
-
-import { PageHeader, Panel, WorkspaceShell, siteNav } from "@/components/tpc/chrome";
-import { useLanguage } from "@/components/tpc/language";
-import { siteOptions } from "@/lib/tpc.queries";
-import { localized, type Category, type Service, type SiteContent } from "@/lib/tpc.types";
-import { metadata } from "@/lib/tpc.queries";
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: metadata(
-      "Power Hub",
-      "Search T.P.C Power Solutions equipment capacities, compare specifications and request a quotation in English or Nepali.",
-    ),
-  }),
-  errorComponent:LoadFailure,notFoundComponent:MissingPage,
-  loader: ({ context }) => context.queryClient.ensureQueryData(siteOptions),
-  component: Overview,
-});
-
-function Overview() {
-  const { data } = useSuspenseQuery(siteOptions);
-  const { lang, t } = useLanguage();
-  const categories = (data.categories ?? []) as Category[];
-  const services = (data.services ?? []) as Service[];
-  const about = data.about as SiteContent | null;
-
-  return (
-    <WorkspaceShell nav={siteNav}>
-      <section className="overflow-hidden rounded-md border border-navy-hover bg-navy text-on-navy">
-        <div className="grid gap-6 p-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:p-10">
-          <div>
-            <p className="font-display text-label-md text-signal">{t("homeKicker")}</p>
-            <h1 className="mt-3 max-w-2xl font-display text-[32px] leading-10 font-bold tracking-tight lg:text-[36px] lg:leading-11">
-              {t("homeTitle")}
-            </h1>
-            <p className="mt-4 max-w-xl text-body-lg text-navy-subtle">{t("homeBody")}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                to="/find"
-                className="inline-flex items-center gap-2 rounded bg-signal px-5 py-2.5 font-display text-label-lg text-on-red transition-colors duration-100 hover:bg-signal-hover"
-              >
-                <span className="material-symbols-outlined text-[20px]">manage_search</span>
-                {t("navFind")}
-              </Link>
-              <Link
-                to="/quote"
-                className="inline-flex items-center gap-2 rounded border border-navy-hover bg-navy-hover px-5 py-2.5 font-display text-label-lg text-on-navy transition-colors duration-100 hover:bg-navy"
-              >
-                <span className="material-symbols-outlined text-[20px]">request_quote</span>
-                {t("navQuote")}
-              </Link>
-            </div>
-          </div>
-
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded border border-navy-hover bg-navy-hover">
-            {[
-              { label: t("navCategories"), value: String(categories.length), icon: "category" },
-              { label: t("navServices"), value: String(services.length), icon: "engineering" },
-              { label: t("navCompare"), value: "4", icon: "compare_arrows" },
-              { label: t("language"), value: "EN / नेपाली", icon: "translate" },
-            ].map((item) => (
-              <div key={item.label} className="bg-navy p-4">
-                <span className="material-symbols-outlined text-[20px] text-navy-subtle">
-                  {item.icon}
-                </span>
-                <dd className="mt-2 font-display text-title-lg tabular-nums">{item.value}</dd>
-                <dt className="font-display text-label-sm text-navy-subtle">{item.label}</dt>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-4">
-        <PageHeader
-          kicker={t("homeCategories")}
-          title={t("navCategories")}
-          action={
-            <Link
-              to="/categories"
-              className="inline-flex items-center gap-1 font-display text-label-md text-navy underline-offset-4 hover:underline"
-            >
-              {t("browseCategory")}
-              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-            </Link>
-          }
-        />
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {categories.map((category,index) => (
-            <Link
-              key={category.id}
-              to="/find" search={{category:category.slug}}
-              className="panel group flex flex-col overflow-hidden transition-colors duration-100 hover:bg-panel-low"
-            >
-              <div className="aspect-[16/9] w-full border-b border-hairline bg-panel-low">
-                {category.image_url ? (
-                  <img
-                    src={category.image_url}
-                    alt={localized(lang, category.name, category.name_ne)}
-                    loading={index===0?"eager":"lazy"} fetchPriority={index===0?"high":"auto"} width={800} height={450}
-                    className="h-full w-full object-cover"
-                  />
-                ) : null}
-              </div>
-              <div className="flex flex-1 flex-col gap-1 p-4">
-                <h3 className="font-display text-title-md text-ink">
-                  {localized(lang, category.name, category.name_ne)}
-                </h3>
-                <p className="text-body-md text-ink-muted">
-                  {localized(lang, category.description, category.description_ne)}
-                </p>
-                <span className="mt-3 inline-flex items-center gap-1 font-display text-label-md text-signal-ink">
-                  {t("browseCategory")}
-                  <span className="material-symbols-outlined text-[16px] group-hover:translate-x-0.5">
-                    arrow_forward
-                  </span>
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-4">
-        <PageHeader kicker={t("homeServices")} title={t("navServices")} />
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {services.map((service) => (
-            <Panel key={service.id} className="flex flex-col gap-2">
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[20px] text-signal">bolt</span>
-                <h3 className="font-display text-title-md text-ink">
-                  {localized(lang, service.name, service.name_ne)}
-                </h3>
-              </div>
-              <p className="text-body-md text-ink-muted">
-                {localized(lang, service.description, service.description_ne)}
-              </p>
-              <Link
-                to="/quote" search={{service:service.slug}}
-                className="mt-auto inline-flex items-center gap-1 pt-2 font-display text-label-md text-navy underline-offset-4 hover:underline"
-              >
-                {t("requestService")}
-                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-              </Link>
-            </Panel>
-          ))}
-        </div>
-      </section>
-
-      {about ? (
-        <section className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-          <Panel className="flex flex-col justify-center gap-2 bg-navy text-on-navy">
-            <p className="font-display text-label-md text-signal">{t("homeAbout")}</p>
-            <h2 className="font-display text-headline-lg">
-              {localized(lang, about.title, about.title_ne)}
-            </h2>
-          </Panel>
-          <Panel className="flex flex-col justify-center">
-            <p className="text-body-lg text-ink-soft">
-              {localized(lang, about.body, about.body_ne)}
-            </p>
-            <Link
-              to="/contact"
-              className="mt-4 inline-flex w-fit items-center gap-2 rounded bg-signal px-4 py-2 font-display text-label-md text-on-red transition-colors duration-100 hover:bg-signal-hover"
-            >
-              <span className="material-symbols-outlined text-[18px]">call</span>
-              {t("homeContact")}
-            </Link>
-          </Panel>
-        </section>
-      ) : null}
-    </WorkspaceShell>
-  );
-}
+import {createFileRoute,Link} from '@tanstack/react-router';
+import {useSuspenseQuery} from '@tanstack/react-query';
+import {LoadFailure,MissingPage,WorkspaceShell,siteNav,Panel} from '@/components/tpc/chrome';
+import {useLanguage} from '@/components/tpc/language';
+import {ProductCard} from '@/components/tpc/product-card';
+import {siteOptions,catalogOptions,metadata} from '@/lib/tpc.queries';
+import {localized,type Category,type Service,type SiteContent,type Product} from '@/lib/tpc.types';
+const featuredOptions=catalogOptions({page:1,sort:'name'});
+export const Route=createFileRoute('/')({head:()=>({meta:metadata('Power equipment & technical services in Nepal','Explore UPS systems, servo stabilizers, inverters and technical services from T.P.C Power Solutions, Bharatpur, Chitwan.')}),errorComponent:LoadFailure,notFoundComponent:MissingPage,loader:async({context})=>{await Promise.all([context.queryClient.ensureQueryData(siteOptions),context.queryClient.ensureQueryData(featuredOptions)]);},component:Overview});
+function Overview(){const {data}=useSuspenseQuery(siteOptions);const {data:catalog}=useSuspenseQuery(featuredOptions);const {lang,t}=useLanguage();const categories=data.categories as Category[],services=data.services as Service[],about=data.about as SiteContent|null;const products=catalog.products as Product[];
+return <WorkspaceShell nav={siteNav}>
+  <section className="grid overflow-hidden border border-navy-hover bg-navy text-on-navy lg:grid-cols-[1.55fr_1fr]">
+    <div className="px-6 py-10 sm:px-10 sm:py-14 lg:p-14"><p className="font-display text-label-lg uppercase tracking-[0.16em] text-navy-subtle">{t('homeKicker')}</p><div className="mt-6 h-1 w-12 bg-signal"/><h1 className="mt-6 max-w-2xl font-display text-[38px] leading-[1.12] font-bold tracking-tight sm:text-[52px]">{t('homeTitle')}</h1><p className="mt-6 max-w-xl text-body-lg leading-7 text-navy-subtle">{t('homeBody')}</p><div className="mt-8 flex flex-wrap gap-3"><Link to="/quote" className="tpc-primary">{t('navQuote')} →</Link><Link to="/find" className="rounded border border-navy-subtle px-5 py-2.5 font-display text-label-lg">{t('navFind')}</Link></div></div>
+    <div className="flex flex-col justify-center border-t border-navy-hover bg-navy-hover px-6 py-8 sm:px-10 lg:border-t-0 lg:border-l"><p className="font-display text-title-lg font-semibold">{t('heroGuide')}</p><p className="mt-3 text-body-md leading-6 text-navy-subtle">{t('heroGuideBody')}</p><div className="mt-6">{categories.slice(0,3).map(c=><Link key={c.id} to="/find" search={{category:c.slug}} className="flex items-center justify-between gap-4 border-t border-navy-subtle/20 py-4 font-display text-title-md">{localized(lang,c.name,c.name_ne)}<span aria-hidden>↗</span></Link>)}</div><a href="tel:9855052410" className="mt-6 text-body-lg">9855052410</a></div>
+  </section>
+  <section className="py-3"><div className="mb-6 flex flex-wrap items-end justify-between gap-3"><div><p className="font-display text-label-md uppercase tracking-wider text-signal-ink">{t('homeCategories')}</p><h2 className="mt-2 font-display text-[28px] font-semibold text-navy">{t('navCategories')}</h2></div><Link to="/categories" className="font-display text-label-lg text-navy underline underline-offset-4">{t('allCategories')} →</Link></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{categories.map((c,index)=><Link key={c.id} to="/find" search={{category:c.slug}} className="group grid grid-cols-[100px_minmax(0,1fr)] items-center gap-4 border border-hairline bg-panel p-4 hover:border-navy"><div className="aspect-square overflow-hidden bg-panel-low">{c.image_url&&<img src={c.image_url} alt={localized(lang,c.name,c.name_ne)} width={200} height={200} loading="lazy" className="h-full w-full object-contain"/>}</div><div><h3 className="font-display text-title-md font-semibold text-navy">{localized(lang,c.name,c.name_ne)}</h3><p className="mt-2 text-body-sm text-ink-soft">{t('browseCategory')} →</p></div></Link>)}</div></section>
+  {products.length>0&&<section className="py-3"><div className="mb-5 flex flex-wrap items-end justify-between gap-3"><h2 className="font-display text-[28px] font-semibold text-navy">{t('featuredProducts')}</h2><Link to="/find" className="font-display text-label-lg text-navy underline underline-offset-4">{t('navFind')} →</Link></div><p className="mb-5 border-l-2 border-signal pl-3 text-body-sm text-ink-soft">{t('sampleNotice')}</p><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{products.slice(0,3).map(p=><ProductCard key={p.id} product={p}/>)}</div></section>}
+  <section className="grid gap-8 border-y border-hairline py-10 lg:grid-cols-[0.8fr_1.6fr]"><div><p className="font-display text-label-md uppercase tracking-wider text-signal-ink">{t('homeServices')}</p><h2 className="mt-3 font-display text-[30px] font-semibold leading-tight text-navy">{t('navServices')}</h2><p className="mt-4 text-body-lg text-ink-soft">{t('contactBody')}</p><Link to="/services" className="mt-5 inline-flex font-display text-label-lg text-navy underline underline-offset-4">{t('navServices')} →</Link></div><div className="grid gap-x-8 sm:grid-cols-2">{services.map(s=><article key={s.id} className="border-b border-hairline py-5 first:pt-0 sm:first:pt-5"><h3 className="font-display text-title-lg font-semibold text-navy">{localized(lang,s.name,s.name_ne)}</h3><p className="mt-2 text-body-md leading-6 text-ink-soft">{localized(lang,s.description,s.description_ne)}</p><Link to="/quote" search={{service:s.slug}} className="mt-3 inline-flex text-label-md text-signal-ink">{t('requestService')} →</Link></article>)}</div></section>
+  <section className="grid items-start gap-8 py-5 lg:grid-cols-2"><div><p className="font-display text-label-md uppercase tracking-wider text-signal-ink">{t('homeAbout')}</p><h2 className="mt-3 font-display text-[30px] font-semibold text-navy">{about?localized(lang,about.title,about.title_ne):t('brand')}</h2><p className="mt-4 text-body-lg leading-7 text-ink-soft">{about?localized(lang,about.body,about.body_ne):t('footerBody')}</p><p className="mt-4 text-body-md text-ink-soft">{t('brandNote')}</p><Link to="/about" className="mt-5 inline-flex font-display text-label-lg text-navy underline underline-offset-4">{t('navAbout')} →</Link></div><Panel className="border-t-2 border-t-signal"><h2 className="font-display text-[28px] font-semibold leading-tight text-navy">{t('contactHeading')}</h2><p className="mt-4 text-body-md leading-6 text-ink-soft">{t('contactBody')}</p><Link to="/quote" className="tpc-primary mt-6 inline-flex">{t('navQuote')} →</Link><div className="mt-5 flex flex-wrap gap-4 text-body-md text-navy"><a href="tel:9855052410">9855052410</a><a href="mailto:info.tpc.np@gmail.com">info.tpc.np@gmail.com</a></div></Panel></section>
+</WorkspaceShell>;}

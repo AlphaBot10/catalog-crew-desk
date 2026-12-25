@@ -164,6 +164,7 @@ export type Database = {
           created_at: string
           description: string
           description_ne: string
+          gallery_urls: string[]
           id: string
           image_url: string
           name: string
@@ -181,6 +182,7 @@ export type Database = {
           created_at?: string
           description?: string
           description_ne?: string
+          gallery_urls?: string[]
           id?: string
           image_url?: string
           name: string
@@ -197,6 +199,7 @@ export type Database = {
           created_at?: string
           description?: string
           description_ne?: string
+          gallery_urls?: string[]
           id?: string
           image_url?: string
           name?: string
@@ -327,6 +330,37 @@ export type Database = {
     }
     Functions: {
       can_manage: { Args: { area: string }; Returns: boolean }
+      search_catalog: {
+        Args: {
+          category_slug?: string
+          in_stock?: boolean
+          sort_by?: string
+          term?: string
+        }
+        Returns: {
+          category_id: string | null
+          created_at: string
+          description: string
+          description_ne: string
+          gallery_urls: string[]
+          id: string
+          image_url: string
+          name: string
+          name_ne: string
+          price: number | null
+          published: boolean
+          slug: string
+          specifications: NonNullable<Json>
+          specifications_ne: NonNullable<Json>
+          stock: number
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "products"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
     }
     Enums: {
       [_ in never]: never

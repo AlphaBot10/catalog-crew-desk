@@ -35,6 +35,7 @@ function Find() {
 
   const products = (catalog.data?.products ?? []) as Product[];
   const count = catalog.data?.count ?? 0;
+  const page=catalog.data.page;
   const pages = Math.max(1, Math.ceil(count / PAGE_SIZE));
 
   return (
@@ -76,6 +77,8 @@ function Find() {
               onChange={(event) => {void navigate({to:"/find",search:{...search,sort:event.target.value,page:1}});}}
               className="rounded border border-hairline bg-panel px-3 py-2 text-body-md text-ink focus:border-navy focus:outline-none"
             >
+              <option value="relevance">{t("sortRelevance")}</option>
+              <option value="price_desc">{t("sortPriceDesc")}</option>
               <option value="name">{t("sortName")}</option>
               <option value="price">{t("sortPrice")}</option>
             </select>
@@ -126,6 +129,7 @@ function Find() {
             </button>
           </form>
 
+          <p className="border-l-2 border-signal pl-3 text-body-sm text-ink-soft">{t("sampleNotice")}</p>
           {catalog.isError ? (
             <ErrorState message={t("errorTitle")} />
           ) : products.length === 0 ? (
@@ -140,10 +144,10 @@ function Find() {
 
           {pages > 1 ? (
             <nav className="flex items-center justify-between gap-2 border-t border-hairline pt-4">
-              {search['page'] > 1 ? (
+              {page > 1 ? (
                 <Link
                   to="/find"
-                  search={{ ...search, page: search['page'] - 1 }}
+                  search={{ ...search, page: page - 1 }}
                   className="rounded border border-hairline bg-panel px-3 py-1.5 font-display text-label-md text-navy hover:bg-panel-low"
                 >
                   {t("previous")}
@@ -152,12 +156,12 @@ function Find() {
                 <span />
               )}
               <span className="font-display text-label-md text-ink-muted tabular-nums">
-                {search['page']} / {pages}
+                {page} / {pages}
               </span>
-              {search['page'] < pages ? (
+              {page < pages ? (
                 <Link
                   to="/find"
-                  search={{ ...search, page: search['page'] + 1 }}
+                  search={{ ...search, page: page + 1 }}
                   className="rounded border border-hairline bg-panel px-3 py-1.5 font-display text-label-md text-navy hover:bg-panel-low"
                 >
                   {t("next")}

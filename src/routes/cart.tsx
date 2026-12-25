@@ -50,7 +50,7 @@ function Cart() {
             {lines.map(({ product, quantity }) => (
               <div
                 key={product.id}
-                className="flex items-center gap-4 border-b border-hairline p-4 last:border-b-0"
+                className="grid grid-cols-[80px_minmax(0,1fr)] items-center gap-4 sm:flex border-b border-hairline p-4 last:border-b-0"
               >
                 <div className="h-16 w-20 shrink-0 overflow-hidden rounded border border-hairline bg-panel-low">
                   {product.image_url ? (
@@ -104,6 +104,7 @@ function Cart() {
             >
               {t("checkout")}
             </Link>
+            <Link to="/quote" search={{cart:true}} className="tpc-secondary text-center">{t("quoteCart")}</Link>
             <Link
               to="/find"
               className="rounded border border-hairline bg-panel px-4 py-2 text-center font-display text-label-md text-navy hover:bg-panel-low"

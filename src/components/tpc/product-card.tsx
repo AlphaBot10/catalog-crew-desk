@@ -21,7 +21,7 @@ export function ProductCard({ product,priority=false }: { product: Product;prior
             alt={localized(lang, product.name, product.name_ne)}
             loading={priority?"eager":"lazy"}
             fetchPriority={priority?"high":"auto"} width={800} height={600}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain"
           />
         ) : (
           <div className="grid h-full w-full place-items-center text-ink-muted">
@@ -68,6 +68,7 @@ export function ProductCard({ product,priority=false }: { product: Product;prior
                 toggleCompare(product.id);
                 toast(t("compareSelected"));
               }}
+              disabled={!inCompare&&compareIds.length>=4}
               aria-pressed={inCompare}
               className={cn(
                 "rounded border px-2.5 py-1.5 font-display text-label-sm transition-colors duration-100",

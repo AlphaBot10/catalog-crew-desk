@@ -1,3 +1,7 @@
+import {useQuery} from "@tanstack/react-query";
+import {useCart} from "@/components/tpc/cart-provider";
+import {productsByIdsOptions} from "@/lib/tpc.queries";
+import {localized} from "@/lib/tpc.types";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { PageHeader, WorkspaceShell, siteNav } from "@/components/tpc/chrome";
@@ -5,7 +9,7 @@ import { InquiryForm } from "@/components/tpc/inquiry-form";
 import { useLanguage } from "@/components/tpc/language";
 import { metadata } from "@/lib/tpc.queries";
 
-type QuoteSearch = { service?: string|undefined;subject?:string|undefined };
+type QuoteSearch = { cart?:boolean; service?: string|undefined;subject?:string|undefined };
 
 export const Route = createFileRoute("/quote")({
   head: () => ({
@@ -15,6 +19,7 @@ export const Route = createFileRoute("/quote")({
     ),
   }),
   validateSearch: (search: Record<string, unknown>): QuoteSearch => ({
+    cart:search["cart"]===true,
     subject: typeof search["subject"]==="string"?search["subject"].slice(0,200):undefined,
     service: typeof search['service'] === "string" ? search['service'].slice(0, 100) : undefined,
   }),
@@ -22,8 +27,10 @@ export const Route = createFileRoute("/quote")({
 });
 
 function Quote() {
-  const { service,subject } = Route.useSearch();
-  const { t } = useLanguage();
+  const { service,subject,cart } = Route.useSearch();
+  const {lang,t}=useLanguage();
+  const {items}=useCart();const {data:products}=useQuery(productsByIdsOptions(cart?items.map(i=>i.product_id):[]));
+  const cartMessage=cart?items.map(i=>{const p=products?.find(p=>p.id===i.product_id);return p?`${localized(lang,p.name,p.name_ne)} × ${i.quantity} (${p.slug})`:"";}).filter(Boolean).join("\n"):"";
 
   return (
     <WorkspaceShell nav={siteNav}>
@@ -32,7 +39,7 @@ function Quote() {
         title={t("navQuote")}
         body={service ? `${t("fService")}: ${service}` : t("quoteFor")}
       />
-      <InquiryForm kind="quote" defaultSubject={subject || (service ? `${t("fService")}: ${service}` : "")} />
+      <InquiryForm key={cartMessage||subject||service||"quote"} kind="quote" defaultMessage={cartMessage} defaultSubject={subject || (service ? `${t("fService")}: ${service}` : "")} />
     </WorkspaceShell>
   );
 }

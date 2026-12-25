@@ -1,3 +1,4 @@
+import {useState} from "react";
 import {LoadFailure,MissingPage} from "@/components/tpc/chrome";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/products/$slug")({
 
 function ProductDetail() {
   const { slug } = Route.useParams();
+  const [imageIndex,setImageIndex]=useState(0);
   const { data } = useSuspenseQuery(productOptions(slug));
   const product = data as Product | null;
   const { lang, t } = useLanguage();
@@ -35,6 +37,7 @@ function ProductDetail() {
 
   if (!product) throw notFound();
 
+  const images=[product.image_url,...(product.gallery_urls??[])].filter(Boolean);
   const buyable = product.price !== null && product.price > 0 && product.stock > 0;
   const inCompare = compareIds.includes(product.id);
   const specs = lang === "ne" ? product.specifications_ne : product.specifications;
@@ -61,12 +64,13 @@ function ProductDetail() {
             {product.image_url ? (
               <img
                 fetchPriority="high" width={800} height={600}
-                src={product.image_url}
+                src={images[imageIndex]??product.image_url}
                 alt={localized(lang, product.name, product.name_ne)}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
               />
             ) : null}
           </div>
+          {images.length>1&&<div role="group" aria-label={t("gallery")} className="flex flex-wrap gap-3 border-t border-hairline p-4">{images.map((url,index)=><button key={url} aria-label={`${t("gallery")} ${index+1}`} aria-pressed={imageIndex===index} onClick={()=>setImageIndex(index)} className="h-20 w-20 rounded border border-hairline p-1"><img src={url} alt="" width={80} height={80} loading="lazy" className="h-full w-full object-contain"/></button>)}</div>}
         </Panel>
 
         <div className="flex flex-col gap-4">
@@ -102,6 +106,8 @@ function ProductDetail() {
               </button>
               <button
                 type="button"
+                aria-pressed={inCompare}
+                disabled={!inCompare&&compareIds.length>=4}
                 onClick={() => {
                   toggleCompare(product.id);
                   toast(t("compareSelected"));
@@ -111,7 +117,7 @@ function ProductDetail() {
                 {t("addToCompare")}
               </button>
               <Link
-                to="/quote" search={{subject:product.name}}
+                to="/quote" search={{subject:localized(lang,product.name,product.name_ne)}}
                 className="rounded border border-hairline bg-panel px-4 py-2.5 font-display text-label-lg text-navy transition-colors duration-100 hover:bg-panel-low"
               >
                 {t("askTechnicalTeam")}
