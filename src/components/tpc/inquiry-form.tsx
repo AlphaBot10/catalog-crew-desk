@@ -99,7 +99,7 @@ export function InquiryForm({
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5">
           <span className="font-display text-label-md text-ink">{t("fName")}</span>
-          <input className={field} value={values.name} onChange={set("name")} autoComplete="name" maxLength={100} />
+          <input className={field} value={values.name} onChange={set("name")} aria-label={t("fName")} autoComplete="name" maxLength={100} />
           {errors['name'] ? <span className="text-body-sm text-signal-ink">{errors['name']}</span> : null}
         </label>
         <label className="flex flex-col gap-1.5">
@@ -110,17 +110,17 @@ export function InquiryForm({
             value={values.email}
             onChange={set("email")}
             maxLength={254}
-            autoComplete="email"
+            aria-label={t("fEmail")} autoComplete="email"
           />
           {errors['email'] ? <span className="text-body-sm text-signal-ink">{errors['email']}</span> : null}
         </label>
         <label className="flex flex-col gap-1.5">
           <span className="font-display text-label-md text-ink">{t("fPhone")}</span>
-          <input className={field} value={values.phone} onChange={set("phone")} autoComplete="tel" maxLength={30} />
+          <input className={field} value={values.phone} onChange={set("phone")} aria-label={t("fPhone")} autoComplete="tel" maxLength={30} />
         </label>
         <label className="flex flex-col gap-1.5">
           <span className="font-display text-label-md text-ink">{t("fSubject")}</span>
-          <input className={field} value={values.subject} onChange={set("subject")} maxLength={200} />
+          <input className={field} value={values.subject} aria-label={t("fSubject")} onChange={set("subject")} maxLength={200} />
         </label>
       </div>
 
@@ -128,7 +128,7 @@ export function InquiryForm({
         <span className="font-display text-label-md text-ink">{t("fMessage")}</span>
         <textarea
           className={`${field} min-h-36`}
-          maxLength={3000}
+          aria-label={t("fMessage")} maxLength={3000}
           value={values.message}
           onChange={set("message")}
         />

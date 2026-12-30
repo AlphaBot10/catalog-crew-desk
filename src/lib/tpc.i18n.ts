@@ -1,6 +1,7 @@
 export type Lang = "en" | "ne";
 
 export const dict = {
+  cartSaved:{en:"Cart saved",ne:"कार्ट सुरक्षित भयो"},
   openMenu:{en:"Open navigation menu",ne:"नेभिगेसन मेनु खोल्नुहोस्"},
   navigation:{en:"Main navigation",ne:"मुख्य नेभिगेसन"},
   footerNavigation:{en:"Footer navigation",ne:"तलको नेभिगेसन"},

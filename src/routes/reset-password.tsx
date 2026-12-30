@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate,Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 
 import { PageHeader, Panel, WorkspaceShell, siteNav } from "@/components/tpc/chrome";
@@ -24,12 +24,12 @@ function ResetPassword() {
 
   useEffect(() => {
     let cancelled = false;
+    const type=new URLSearchParams(window.location.hash.slice(1)).get("type");
+    const recovery=type==="recovery"||type==="invite";
+    if(recovery)sessionStorage.setItem("tpc-recovery","true");
     import("@/integrations/supabase/client")
       .then(async ({ supabase }) => {
         const { data } = await supabase.auth.getSession();
-        const type=new URLSearchParams(window.location.hash.slice(1)).get("type");
-        const recovery=type==="recovery"||type==="invite";
-        if(recovery)sessionStorage.setItem("tpc-recovery","true");
         if (!cancelled) setReady(Boolean(data.session)&&(recovery||sessionStorage.getItem("tpc-recovery")==="true"));
       })
       .catch(() => {
@@ -105,7 +105,7 @@ function ResetPassword() {
             </button>
           </form>
         ) : (
-          <p className="text-body-md text-ink-muted">{t("authBody")}</p>
+          <div><p className="text-body-md text-ink-muted">{t("recoveryExpired")}</p><Link to="/auth" className="tpc-secondary mt-4 inline-flex">{t("navSignIn")}</Link></div>
         )}
       </Panel>
     </WorkspaceShell>

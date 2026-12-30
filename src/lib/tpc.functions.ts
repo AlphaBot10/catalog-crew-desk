@@ -4,7 +4,7 @@ import {inquirySchema,cartSchema,orderSchema,canBuy} from './tpc.schemas';
 export const getCatalog=createServerFn({method:'GET'}).inputValidator((d)=>z.object({q:z.string().max(120).optional(),category:z.string().max(100).optional(),page:z.number().optional(),sort:z.string().optional(),stock:z.boolean().optional()}).parse(d)).handler(async({data})=>{
  const {db}=await import('./tpc.server');const {catalogPage}=await import('./tpc.schemas');const client=db();
  const args={term:data.q?.trim()??'',category_slug:data.category??'',in_stock:data.stock??false,sort_by:data.sort??'name'};
- const {count,error:countError}=await client.rpc('search_catalog',args).select('id',{count:'exact',head:true});
+ const {count,error:countError}=await client.rpc('search_catalog',args,{count:'exact',head:true});
  if(countError)throw new Error('Equipment could not be loaded.');const page=catalogPage(data.page,count??0);
  const products=[];const start=(page-1)*12;const target=Math.min(12,Math.max(0,(count??0)-start));
  while(products.length<target){const {data:batch,error}=await client.rpc('search_catalog',args).range(start+products.length,start+target-1);if(error)throw new Error('Equipment could not be loaded.');if(!batch?.length)break;products.push(...batch);}

@@ -135,7 +135,7 @@ function Checkout() {
                   className="rounded border border-hairline bg-panel px-3 py-2 text-body-md text-ink focus:border-navy focus:outline-none"
                   value={values.name}
                   onChange={set("name")}
-                  autoComplete="name"
+                  aria-label={t("fName")} autoComplete="name"
                 />
                 {errors['name'] ? (
                   <span className="text-body-sm text-signal-ink">{errors['name']}</span>
@@ -148,7 +148,7 @@ function Checkout() {
                   type="email"
                   value={values.email}
                   onChange={set("email")}
-                  autoComplete="email"
+                  aria-label={t("fEmail")} autoComplete="email"
                 />
                 {errors['email'] ? (
                   <span className="text-body-sm text-signal-ink">{errors['email']}</span>
@@ -160,7 +160,7 @@ function Checkout() {
                   className="rounded border border-hairline bg-panel px-3 py-2 text-body-md text-ink focus:border-navy focus:outline-none"
                   value={values.phone}
                   onChange={set("phone")}
-                  autoComplete="tel"
+                  aria-label={t("fPhone")} autoComplete="tel"
                 />
                 {errors['phone'] ? (
                   <span className="text-body-sm text-signal-ink">{errors['phone']}</span>
@@ -174,7 +174,7 @@ function Checkout() {
                 className="min-h-28 rounded border border-hairline bg-panel px-3 py-2 text-body-md text-ink focus:border-navy focus:outline-none"
                 value={values.address}
                 onChange={set("address")}
-                autoComplete="street-address"
+                aria-label={t("fAddress")} autoComplete="street-address"
               />
               {errors['address'] ? (
                 <span className="text-body-sm text-signal-ink">{errors['address']}</span>

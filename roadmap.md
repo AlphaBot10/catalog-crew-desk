@@ -9,3 +9,4 @@
 - [ ] Verified catalog — samples remain labeled until replaced.
 - [ ] Live payments — deliberately unavailable, per Phase 2 brief.
 - [ ] Include Luminous/Exide batteries and Luminous inverters — exact models and genuine assets awaiting owner.
+- [ ] Source genuine Luminous and Exide product images from official public pages; retain unverified pricing/stock distinctions.

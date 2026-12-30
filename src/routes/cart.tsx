@@ -15,7 +15,7 @@ export const Route = createFileRoute("/cart")({
 });
 
 function Cart() {
-  const { items, setQuantity, remove, count } = useCart();
+  const { items, setQuantity, remove, count,syncing } = useCart();
   const { lang, t } = useLanguage();
   const query = useQuery(productsByIdsOptions(items.map((i) => i.product_id)));
   const products = (query.data ?? []) as Product[];
@@ -34,6 +34,7 @@ function Cart() {
     <WorkspaceShell nav={siteNav}>
       <PageHeader kicker={t("navCart")} title={t("navCart")} body={`${count} ${t("results")}`} />
 
+      <p role="status" className="text-body-sm text-ink-soft">{t(syncing?"saving":"cartSaved")}</p>
       {query.isPending ? <p>{t("loading")}</p> : query.isError ? <p>{t("errorTitle")}</p> : lines.length === 0 ? (
         <div className="flex flex-col gap-4">
           <EmptyState message={t("emptyCart")} />
