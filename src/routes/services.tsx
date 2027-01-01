@@ -1,3 +1,4 @@
+import {SupplyNote} from "@/components/tpc/corporate";
 import {LoadFailure,MissingPage} from "@/components/tpc/chrome";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -26,11 +27,11 @@ function Services() {
 
   return (
     <WorkspaceShell nav={siteNav}>
-      <PageHeader kicker={t("navServices")} title={t("navServices")} />
+      <PageHeader kicker={t("navServices")} title={t("navServices")} body={t("serviceIntro")} />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
         {services.map((service) => (
-          <Panel key={service.id} className="flex flex-col gap-2">
+          <Panel key={service.id} className="flex flex-col gap-4 border-t-2 border-t-navy">
             <div className="flex items-center gap-2">
               <span className="grid h-9 w-9 place-items-center rounded bg-navy-subtle text-navy">
                 <span className="material-symbols-outlined text-[20px]">engineering</span>
@@ -52,6 +53,7 @@ function Services() {
           </Panel>
         ))}
       </div>
+      <SupplyNote/>
     </WorkspaceShell>
   );
 }

@@ -1,3 +1,4 @@
+import {SupplyNote} from "@/components/tpc/corporate";
 import {LoadFailure,MissingPage} from "@/components/tpc/chrome";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
@@ -43,7 +44,7 @@ function Find() {
       <PageHeader
         kicker={t("navFind")}
         title={t("navFind")}
-        body={`${count} ${t("results")}`}
+        body={t("catalogIntro")}
       />
 
       <div className="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
@@ -173,6 +174,7 @@ function Find() {
           ) : null}
         </div>
       </div>
+      <SupplyNote/>
     </WorkspaceShell>
   );
 }

@@ -1,3 +1,4 @@
+import {SupplyNote} from "@/components/tpc/corporate";
 import {useState} from "react";
 import {LoadFailure,MissingPage} from "@/components/tpc/chrome";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -66,11 +67,11 @@ function ProductDetail() {
                 fetchPriority="high" width={800} height={600}
                 src={images[imageIndex]??product.image_url}
                 alt={localized(lang, product.name, product.name_ne)}
-                className="h-full w-full object-contain"
+                className="product-photograph h-full w-full object-contain"
               />
             ) : null}
           </div>
-          {images.length>1&&<div role="group" aria-label={t("gallery")} className="flex flex-wrap gap-3 border-t border-hairline p-4">{images.map((url,index)=><button key={url} aria-label={`${t("gallery")} ${index+1}`} aria-pressed={imageIndex===index} onClick={()=>setImageIndex(index)} className="h-20 w-20 rounded border border-hairline p-1"><img src={url} alt="" width={80} height={80} loading="lazy" className="h-full w-full object-contain"/></button>)}</div>}
+          {images.length>1&&<div role="group" aria-label={t("gallery")} className="flex flex-wrap gap-3 border-t border-hairline p-4">{images.map((url,index)=><button key={url} aria-label={`${t("gallery")} ${index+1}`} aria-pressed={imageIndex===index} onClick={()=>setImageIndex(index)} className="h-20 w-20 rounded border border-hairline p-1"><img src={url} alt="" width={80} height={80} loading="lazy" className="product-photograph h-full w-full object-contain"/></button>)}</div>}
         </Panel>
 
         <div className="flex flex-col gap-4">
@@ -92,6 +93,8 @@ function ProductDetail() {
             <p className="text-body-md text-ink-soft">
               {localized(lang, product.description, product.description_ne)}
             </p>
+            <p className="border-l-2 border-signal pl-3 text-body-sm leading-6 text-ink-soft">{t("sampleNotice")}</p>
+            <p className="text-body-sm leading-6 text-ink-soft">{t("confirmationNote")}</p>
             <div className="flex flex-wrap gap-2 pt-1">
               <button
                 type="button"
@@ -142,6 +145,7 @@ function ProductDetail() {
           </Panel>
         </div>
       </div>
+      <SupplyNote/>
     </WorkspaceShell>
   );
 }

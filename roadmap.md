@@ -1,12 +1,12 @@
-# Phase 2 checklist
-- [ ] Audit existing routes, catalog, permissions, forms and translations.
-- [ ] Refine public horizontal navigation, homepage and verified contacts; preserve admin rail.
-- [ ] Complete search, pagination, cart quotations and duplicate-safe request handling.
-- [ ] Verify customer forms, checkout, both languages and six viewport widths.
-- [ ] Verify staff editing, server permissions, session controls and account recovery.
-- [ ] Final tests and deployment/configuration review.
-- [ ] Genuine logo and UPS/servo photography — awaiting owner assets.
-- [ ] Verified catalog — samples remain labeled until replaced.
-- [ ] Live payments — deliberately unavailable, per Phase 2 brief.
-- [ ] Include Luminous/Exide batteries and Luminous inverters — exact models and genuine assets awaiting owner.
-- [ ] Source genuine Luminous and Exide product images from official public pages; retain unverified pricing/stock distinctions.
+# Corporate identity implementation
+- [x] Audit public pages and shared presentation against the uploaded corporate brief.
+- [ ] Apply corporate positioning, design standards and five business pillars across public pages.
+- [ ] Refine product, category, service, company and quotation presentation without changing working logic.
+- [ ] Check desktop/mobile pages, English/Nepali navigation, catalog and quotation continuity; run existing tests.
+- [ ] Provide page-by-page results and remaining requirements.
+
+# Remaining business requirements
+- Verified catalog: demonstration products remain labeled; real models, prices and availability await confirmation.
+- Luminous/Exide imagery integration from the earlier phase remains pending verified model matching.
+- Online payments remain unavailable until configured.
+- Earlier phase: full signed-in staff/security audit, recovery email journey and test-record cleanup remain unverified.

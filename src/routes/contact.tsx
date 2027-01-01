@@ -1,3 +1,4 @@
+import {SupplyNote} from "@/components/tpc/corporate";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { PageHeader, WorkspaceShell, siteNav } from "@/components/tpc/chrome";
@@ -23,13 +24,13 @@ function Contact() {
       <PageHeader
         kicker={t("navContact")}
         title={t("homeContact")}
-        body={t("brandNote")}
+        body={t("contactBody")}
       />
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <InquiryForm kind="contact" />
         <div className="panel flex flex-col gap-3 p-5">
-          <h2 className="font-display text-title-md text-ink">{t("navSupport")}</h2>
-          <p className="text-body-md text-ink-muted">{t("homeBody")}</p>
+          <h2 className="font-display text-title-md text-ink">{t("brand")}</h2>
+          <p className="text-body-md text-ink-muted">{t("corporateSupport")}</p>
           <a href="tel:9855052410" className="text-title-lg text-navy">9855052410</a>
           <a href="mailto:info.tpc.np@gmail.com" className="break-all text-body-lg text-navy">info.tpc.np@gmail.com</a>
           <p className="text-body-md text-ink-soft">{t("brandNote")}</p>
@@ -42,6 +43,7 @@ function Contact() {
           </Link>
         </div>
       </div>
+      <SupplyNote/>
     </WorkspaceShell>
   );
 }

@@ -1,3 +1,4 @@
+import {QuoteProcess,SupplyNote} from "@/components/tpc/corporate";
 import {useQuery} from "@tanstack/react-query";
 import {useCart} from "@/components/tpc/cart-provider";
 import {productsByIdsOptions} from "@/lib/tpc.queries";
@@ -37,9 +38,10 @@ function Quote() {
       <PageHeader
         kicker={t("navQuote")}
         title={t("navQuote")}
-        body={service ? `${t("fService")}: ${service}` : t("quoteFor")}
+        body={t("quoteIntro")}
       />
-      <InquiryForm key={cartMessage||subject||service||"quote"} kind="quote" defaultMessage={cartMessage} defaultSubject={subject || (service ? `${t("fService")}: ${service}` : "")} />
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]"><InquiryForm key={cartMessage||subject||service||"quote"} kind="quote" defaultMessage={cartMessage} defaultSubject={subject || (service ? `${t("fService")}: ${service}` : "")} /><QuoteProcess/></div>
+      <SupplyNote/>
     </WorkspaceShell>
   );
 }

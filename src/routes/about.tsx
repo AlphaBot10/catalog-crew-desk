@@ -1,17 +1,17 @@
 import {LoadFailure,MissingPage} from "@/components/tpc/chrome";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import {CorporateCapabilities} from "@/components/tpc/corporate";
 
 import { PageHeader, Panel, WorkspaceShell, siteNav } from "@/components/tpc/chrome";
 import { useLanguage } from "@/components/tpc/language";
 import { metadata, siteOptions } from "@/lib/tpc.queries";
-import { localized, type SiteContent } from "@/lib/tpc.types";
+
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: metadata(
-      "About TPC",
-      "T.P.C Power Solutions provides power backup and electrical solutions in Nepal.",
+      "Company Profile",
+      "T.P.C Power Solutions: power equipment supply, customized sourcing and technical solutions for residential, commercial and industrial customers across Nepal, by agreed arrangements.",
     ),
   }),
   errorComponent:LoadFailure,notFoundComponent:MissingPage,
@@ -20,33 +20,13 @@ export const Route = createFileRoute("/about")({
 });
 
 function About() {
-  const { data } = useSuspenseQuery(siteOptions);
-  const { lang, t } = useLanguage();
-  const about = data.about as SiteContent | null;
-
-  return (
-    <WorkspaceShell nav={siteNav}>
-      <PageHeader kicker={t("navAbout")} title={t("navAbout")} />
-
-      <Panel className="flex max-w-3xl flex-col gap-3">
-        <h2 className="font-display text-headline-lg text-ink">
-          {about ? localized(lang, about.title, about.title_ne) : t("navAbout")}
-        </h2>
-        <p className="text-body-lg text-ink-soft">
-          {about
-            ? localized(lang, about.body, about.body_ne)
-            : lang === "ne"
-              ? "यो पृष्ठका लागि सामग्री अझै थपिएको छैन।"
-              : "Website content for this page has not been added yet."}
-        </p>
-        <Link
-          to="/contact"
-          className="mt-2 inline-flex w-fit items-center gap-2 rounded bg-signal px-4 py-2 font-display text-label-md text-on-red transition-colors duration-100 hover:bg-signal-hover"
-        >
-          <span className="material-symbols-outlined text-[18px]">call</span>
-          {t("homeContact")}
-        </Link>
-      </Panel>
-    </WorkspaceShell>
-  );
+  const { t } = useLanguage();
+  return <WorkspaceShell nav={siteNav}>
+    <PageHeader kicker={t("companyProfile")} title={t("brand")} body={t("brandTag")} />
+    <section className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+      <div><p className="corporate-kicker">{t("homeAbout")}</p><h2 className="mt-4 font-display text-[32px] font-semibold leading-tight text-navy">{t("companyApproach")}</h2><p className="mt-6 text-body-lg leading-8 text-ink-soft">{t("companyIntro")}</p><p className="mt-4 text-body-lg leading-8 text-ink-soft">{t("corporateSupport")}</p></div>
+      <Panel className="border-t-2 border-t-signal"><h2 className="font-display text-title-lg font-semibold text-navy">{t("navContact")}</h2><p className="mt-4 text-body-md leading-6 text-ink-soft">{t("brandNote")}</p><a href="tel:9855052410" className="mt-5 block text-title-lg text-navy">9855052410</a><a href="mailto:info.tpc.np@gmail.com" className="mt-3 block break-all text-body-md text-navy">info.tpc.np@gmail.com</a><Link to="/quote" className="tpc-primary mt-6 inline-flex">{t("discussRequirements")} →</Link></Panel>
+    </section>
+    <CorporateCapabilities/>
+  </WorkspaceShell>;
 }

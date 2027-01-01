@@ -21,7 +21,7 @@ export function ProductCard({ product,priority=false }: { product: Product;prior
             alt={localized(lang, product.name, product.name_ne)}
             loading={priority?"eager":"lazy"}
             fetchPriority={priority?"high":"auto"} width={800} height={600}
-            className="h-full w-full object-contain"
+            className="product-photograph h-full w-full object-contain"
           />
         ) : (
           <div className="grid h-full w-full place-items-center text-ink-muted">
@@ -39,7 +39,7 @@ export function ProductCard({ product,priority=false }: { product: Product;prior
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-4">
-        <h3 className="font-display text-title-md text-ink">
+        <h3 className="font-display text-title-md font-semibold text-navy">
           {localized(lang, product.name, product.name_ne)}
         </h3>
         <p className="line-clamp-2 text-body-md text-ink-muted">

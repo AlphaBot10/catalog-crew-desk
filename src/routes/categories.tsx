@@ -1,3 +1,6 @@
+import {SupplyNote} from "@/components/tpc/corporate";
+import servoPhoto from "@/assets/tpc-servo.asset.json";
+import upsPhoto from "@/assets/tpc-ups.asset.json";
 import {LoadFailure,MissingPage} from "@/components/tpc/chrome";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -26,10 +29,10 @@ function Categories() {
 
   return (
     <WorkspaceShell nav={siteNav}>
-      <PageHeader kicker={t("navCategories")} title={t("navCategories")} />
+      <PageHeader kicker={t("navCategories")} title={t("navCategories")} body={t("catalogIntro")} />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {categories.map((category) => (
+        {categories.map((category, index) => (
           <Link
             key={category.id}
             to="/find" search={{category:category.slug}}
@@ -38,10 +41,11 @@ function Categories() {
             <div className="aspect-[16/9] w-full border-b border-hairline bg-panel-low">
               {category.image_url ? (
                 <img
-                  src={category.image_url}
+                  src={category.slug === "ups-systems" ? upsPhoto.url : category.slug === "servo-stabilizers" ? servoPhoto.url : category.image_url}
                   alt={localized(lang, category.name, category.name_ne)}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"} width={800} height={600}
+                  className="h-full w-full object-contain p-6"
                 />
               ) : null}
             </div>
@@ -60,6 +64,7 @@ function Categories() {
           </Link>
         ))}
       </div>
+      <SupplyNote/>
     </WorkspaceShell>
   );
 }

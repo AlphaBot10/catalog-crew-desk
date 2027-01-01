@@ -82,18 +82,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "T.P.C Power Solutions — Power Hub" },
+      { title: "T.P.C Power Solutions — Your Partner in Complete Power Solutions" },
       {
         name: "description",
         content:
-          "Power backup and electrical equipment in Nepal: UPS systems, servo stabilizers, inverters, batteries and solar products.",
+          "Complete power equipment supply, customized sourcing and technical solutions for residential, commercial and industrial requirements across Nepal.",
       },
       { name: "author", content: "T.P.C Power Solutions" },
-      { property: "og:title", content: "T.P.C Power Solutions — Power Hub" },
+      { property: "og:title", content: "T.P.C Power Solutions — Your Partner in Complete Power Solutions" },
       {
         property: "og:description",
         content:
-          "Search equipment capacities, compare specifications and request a quotation from T.P.C Power Solutions, Nepal.",
+          "Power equipment supply, sourcing and technical solutions across Nepal, according to customer requirements and agreed business arrangements.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
