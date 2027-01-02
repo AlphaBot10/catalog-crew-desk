@@ -33,3 +33,4 @@ use the editor.
 - Use TanStack file routes and reusable workspace components; use horizontal public navigation and reserve the reference navigation rail for admin pages so customer and staff experiences remain distinct.
 - Store catalog, bilingual content, requests and carts in Lovable Cloud; price and availability checks run server-side.
 - Staff permissions live in user_roles, separate from minimal profiles; privileged staff actions verify the active Super Admin on the server.
+- Public motion uses dynamically imported GSAP, Lenis and Vanta; preserve native mobile/reduced-motion scrolling, provide pause controls, dispose effects offscreen and keep supplied photo rotations distinct from true 3D models.

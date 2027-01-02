@@ -1,6 +1,15 @@
 export type Lang = "en" | "ne";
 
 export const dict = {
+  servoCategory: {en:"Servo stabilizers",ne:"सर्वो स्टेबिलाइजरहरू"},
+  genuinePhoto: {en:"Original product photograph",ne:"उपकरणको मौलिक तस्बिर"},
+  servoPhotoAlt: {en:"Supplied photograph of an oil-cooled servo stabilizer",ne:"तेलबाट चिस्याइने सर्वो स्टेबिलाइजरको उपलब्ध गराइएको तस्बिर"},
+  servoShowcaseTitle: {en:"Power stability. Equipment protection.",ne:"स्थिर पावर। उपकरणको सुरक्षा।"},
+  servoPhotoNote: {en:"Photo presentation, not a 360° model. Specifications require confirmation.",ne:"यो तस्बिर प्रस्तुति हो, ३६०° मोडेल होइन। विवरण पुष्टि गर्नुपर्छ।"},
+  pauseRotation: {en:"Pause motion",ne:"गतिशीलता रोक्नुहोस्"},
+  playRotation: {en:"Play motion",ne:"गतिशीलता चलाउनुहोस्"},
+  exploreStabilizers: {en:"Explore servo stabilizers",ne:"सर्वो स्टेबिलाइजरहरू हेर्नुहोस्"},
+  applications: {en:"Residential · Commercial · Industrial",ne:"आवासीय · व्यावसायिक · औद्योगिक"},
   corporateSupport: {en:"Complete Power Equipment Supply, Sourcing & Technical Solutions.",ne:"सम्पूर्ण पावर उपकरण आपूर्ति, आवश्यकता अनुसार सोर्सिङ र प्राविधिक समाधान।"},
   capabilitiesKicker: {en:"What we do",ne:"हाम्रा कार्यहरू"},
   capabilitiesTitle: {en:"Equipment. Expertise. A solution for your requirements.",ne:"उपकरण। प्राविधिक ज्ञान। तपाईंको आवश्यकताको समाधान।"},

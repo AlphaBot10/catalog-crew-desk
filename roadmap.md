@@ -1,4 +1,5 @@
 # Corporate identity implementation
+- [ ] Add GSAP photo rotation, restrained Vanta detail and desktop Lenis scrolling; check pause, reduced motion and mobile.
 - [x] Audit public pages and shared presentation against the uploaded corporate brief.
 - [ ] Apply corporate positioning, design standards and five business pillars across public pages.
 - [ ] Refine product, category, service, company and quotation presentation without changing working logic.
